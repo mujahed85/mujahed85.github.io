@@ -95,42 +95,6 @@ const Cloud = () => {
         </ul>
       </div>
 
-      {/* ===== DEVOPS SECTION (UNCHANGED) ===== */}
-      <div className="resume-item">
-        <h4>DevOps</h4>
-        <ul>
-          <li>Clouds (AWS, Microsoft Azure & Google Cloud Platform)</li>
-          <li>
-            Operation (DevSysCloudOps, Baremetal, Virtualization, Cloud
-            Serverless)
-          </li>
-          <li>
-            Development (Full Stack Web using Django for enterprise-level
-            applications — design & architecture)
-          </li>
-          <li>Version Control: GitHub, Bitbucket, GitLab</li>
-          <li>Container Management: Docker, Kubernetes, Docker Swarm</li>
-          <li>Application Monitoring: Prometheus, Dynatrace</li>
-          <li>Deployment & Server Monitoring: Splunk, Datadog</li>
-          <li>Configuration Management: Chef, Puppet, Ansible</li>
-          <li>CI/CD Automation: Jenkins</li>
-          <li>Test Automation: Selenium</li>
-          <li>Artifact Management: CloudRepo</li>
-          <li>Release Management: Octopus Deploy, Plutora, Chef</li>
-          <li>Implement and manage CI/CD pipelines.</li>
-          <li>Automate deployment processes and infrastructure provisioning.</li>
-          <li>Monitor and troubleshoot system performance and reliability.</li>
-          <li>
-            Collaborate with development and operations teams for smooth
-            deployment and integration.
-          </li>
-          <li>
-            Maintain and manage infrastructure using Terraform, Ansible, or
-            Puppet.
-          </li>
-          <li>Ensure security practices are built into the DevOps pipeline.</li>
-        </ul>
-      </div>
     </>
   );
 };

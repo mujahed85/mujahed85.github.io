@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
         <Script
           defer
           src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
       </body>
     </html>

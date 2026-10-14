@@ -88,7 +88,8 @@ export default function Resume() {
                     ["EXL.png", "johnDeere.avif", "Oxy.png", "Incedo.png"],
                     ["GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png"],
                     ["Reventure.png", "cyforislogo-.png", "sonicbolt.png", "rexor-logo.jpeg"],
-                    ["pepkor.png", "VTEST-LOGO-PNG.png", "healthcare-pharmaceuticals-1646306545[1].png"],
+                    ["pepkor.png", "VTEST-LOGO-PNG.png", "healthcare-pharmaceuticals-1646306545[1].png", "bse.png"],
+                    ["irclass.png"],
                 ].map((row, idx) => (
                   <li
                     key={idx}

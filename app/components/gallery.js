@@ -19,6 +19,18 @@ export default function Gallery() {
 
   const photos = [
     {
+      src: "/assets/img/Mujahed/SelectedImages/Gallery/Hindalco Aditya birla Nirmaan Project Application Modernization.jpeg",
+      width: 800,
+      height: 600,
+      alt: "Hindalco Aditya Birla Nirmaan Project - Application Modernization",
+    },
+    {
+      src: "/assets/img/gallary/adityaBirla.jpeg",
+      width: 800,
+      height: 600,
+      alt: "adityaBirla",
+    },
+    {
       src: "/assets/img/gallary/WhatsApp Image 2025-10-15 at 12.28.31.jpeg",
       width: 800,
       height: 600,
@@ -113,18 +125,6 @@ export default function Gallery() {
       width: 800,
       height: 600,
       alt: "WhatsApp Shared Image - Aug 6, 2024",
-    },
-    {
-      src: "/assets/img/Mujahed/SelectedImages/Gallery/Hindalco Aditya birla Nirmaan Project Application Modernization.jpeg",
-      width: 800,
-      height: 600,
-      alt: "Hindalco Aditya Birla Nirmaan Project - Application Modernization",
-    },
-    {
-      src: "/assets/img/gallary/adityaBirla.jpeg",
-      width: 800,
-      height: 600,
-      alt: "adityaBirla",
     },
     {
       src: "/assets/img/gallary/meeting_online_1.png",

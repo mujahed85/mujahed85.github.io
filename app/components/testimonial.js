@@ -38,7 +38,7 @@ const testimonials = [
       "If you want to Learn DevOps, this institute offers the best resources and support. The instructors are knowledgeable, and the real-time projects were excellent.",
   },
   {
-    name: "Heena J",
+    name: "Zindal H",
     role: "Software Engineer At Incedo",
     image: "assets/img/user/heena-removebg-preview.png",
     companyLogo: "assets/img/client-logo/Incedo.png",

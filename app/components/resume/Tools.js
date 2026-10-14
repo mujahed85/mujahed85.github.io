@@ -12,6 +12,9 @@ const Tools = () => {
       <div className="resume-item">
         <h4>AI</h4>
         <ul>
+          <li>Generative AI (GANs, Diffusion Models, Transformers, GPT, DALL·E, Stable Diffusion, ChatGPT)</li>
+          <li>Agentic AI (Autonomous Agents, Reinforcement Learning, Multi-Agent Systems, Decision Making, Planning, AI Alignment)</li>
+          <li>AI Tools & Frameworks (Hugging Face, OpenAI API, LangChain, DeepSpeed, ONNX)</li>
           <li>AI &amp; Data Science(ML,DL, NN, NLU, NLP, TensorFlow, OpenCV)</li>
           <li>AI & AWS (SageMaker, Comprehend, Rekognition, Polly, Lex, Textract, Lambda, Glue, Kinesis, AWS AI/ML Services)</li>
           <li>AI & Azure (Azure ML, Cognitive Services, Bot Service, Azure Synapse, Azure Databricks, Azure Functions, Azure AI Studio, Azure Form Recognizer)</li>
@@ -21,9 +24,6 @@ const Tools = () => {
           <li>Deep Learning (CNN, RNN, LSTM, GAN, PyTorch, Keras)</li>
           <li>NLP  & Conversational AI (Text Generation & Classification, Dialogue Systems, NLU, Sentiment Analysis, Named Entity Recognition, BERT, GPT)</li>
           <li>Computer Vision (Image Processing, Object Detection, OpenCV, YOLO, Mask R-CNN)</li>
-          <li>Generative AI (GANs, Diffusion Models, Transformers, GPT, DALL·E, Stable Diffusion, ChatGPT)</li>
-          <li>Agentic AI (Autonomous Agents, Reinforcement Learning, Multi-Agent Systems, Decision Making, Planning, AI Alignment)</li>
-          <li>AI Tools & Frameworks (Hugging Face, OpenAI API, LangChain, DeepSpeed, ONNX)</li>
         </ul>
       </div>
       <div className="resume-item">

@@ -6,16 +6,22 @@ export default function Services() {
           <div className="section-title">
             <h2 className=" ">Services</h2>
             <p className="just-align">
-              "With over two decades of experience as a data platform architect,
-              training professional, and specialist in DevOps, CloudOps, and
-              SysOps, I bring a wealth of insights to enhance your data journey.
-              My services include crafting robust data architectures, providing
-              advanced training sessions, and offering expertise in DevOps,
-              CloudOps, and SysOps. I am dedicated to contributing to your
-              success through collaborative efforts and a focus on making
-              strategic, data-driven decisions. Let's embark on a journey to
-              elevate your data strategies and achieve impactful results
-              together."
+              &quot;With over two decades of experience in data platform
+              architecture, professional training, and expertise across AI,
+              Generative AI (GenAI), Agentic AI, DevOps, CloudOps, and SysOps,
+              I bring a wealth of knowledge to help organizations innovate and
+              accelerate their digital transformation. My services include
+              designing intelligent AI-driven solutions, developing GenAI and
+              Agentic AI applications, building AI-powered automation and
+              intelligent agents, and delivering advanced training programs. I
+              also specialize in cloud architecture, DevOps practices, and
+              scalable, reliable infrastructure to support next-generation AI
+              solutions. Through collaboration, innovation, and strategic,
+              data-driven decision-making, I help businesses unlock the
+              potential of AI, optimize operations, and drive meaningful
+              business outcomes. Let&apos;s embark on a journey to transform
+              your ideas into intelligent solutions and build a future powered
+              by AI, automation, and cloud technologies.&quot;
             </p>
           </div>
           <div className="row">
