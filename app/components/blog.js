@@ -4,37 +4,53 @@ import Link from "next/link";
 
 const blogPosts = [
   {
-    icon: "bi-stars",
-    gradient: "linear-gradient(135deg, #2563EB 0%, #8865FF 100%)",
+    image: "assets/img/insights/ai.jpg",
     category: "Artificial Intelligence & GenAI",
     title: "Artificial Intelligence",
+    tools: [
+      "https://cdn.simpleicons.org/python/3776AB",
+      "https://cdn.simpleicons.org/anthropic/D97757",
+      "https://cdn.simpleicons.org/langchain/1C3C3C",
+    ],
     description:
       "Cutting-edge research, tutorials, and enterprise insights on machine learning, deep learning, NLP, and Generative AI.",
     link: "/insights/ai",
   },
   {
-    icon: "bi-database-gear",
-    gradient: "linear-gradient(135deg, #0891B2 0%, #36D6E8 100%)",
+    image: "assets/img/insights/bigdata.png",
     category: "Data Engineering & Databricks",
     title: "Big Data Insights",
+    tools: [
+      "https://cdn.simpleicons.org/databricks/FF3621",
+      "https://cdn.simpleicons.org/apachespark/E25A1C",
+      "https://cdn.simpleicons.org/apachekafka/231F20",
+    ],
     description:
       "Renowned big data architecture articles covering data lakes, Spark, Databricks, and scalable analytics.",
     link: "/insights/bigdata",
   },
   {
-    icon: "bi-clouds",
-    gradient: "linear-gradient(135deg, #4385FF 0%, #1D4ED8 100%)",
+    image: "assets/img/insights/cloud.jpg",
     category: "Cloud Architecture",
     title: "Cloud Insights",
+    tools: [
+      "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg",
+      "https://cdn.simpleicons.org/googlecloud/4285F4",
+    ],
     description:
       "Explore multi-cloud engineering across AWS, Azure, and GCP—from serverless compute to enterprise data services.",
     link: "/insights/cloud",
   },
   {
-    icon: "bi-infinity",
-    gradient: "linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)",
+    image: "assets/img/insights/devops.png",
     category: "DevOps & Platform Engineering",
     title: "DevOps Insights",
+    tools: [
+      "https://cdn.simpleicons.org/docker/2496ED",
+      "https://cdn.simpleicons.org/kubernetes/326CE5",
+      "https://cdn.simpleicons.org/terraform/844FBA",
+    ],
     description:
       "Practical guides on CI/CD, Kubernetes, Infrastructure as Code, and modern platform engineering.",
     link: "/insights/devops",
@@ -60,27 +76,36 @@ export default function Blog() {
           {blogPosts.map((post, idx) => (
             <div key={idx} className="col-lg-3 col-md-6">
               <div className="dark-card overflow-hidden h-100 d-flex flex-column">
-                {/* Trendy Gradient & Architectural Icon Banner */}
-                <div
-                  className="d-flex align-items-center justify-content-center position-relative"
-                  style={{
-                    height: 150,
-                    background: post.gradient,
-                    overflow: "hidden",
-                  }}
-                >
+                {/* Editorial Cover Image + Tool Badges */}
+                <div style={{ height: 165, overflow: "hidden", position: "relative" }}>
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-100 h-100"
+                    style={{ objectFit: "cover", transition: "transform 0.35s ease" }}
+                    loading="lazy"
+                  />
                   <div
                     style={{
                       position: "absolute",
                       inset: 0,
-                      background:
-                        "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22), transparent 60%)",
+                      background: "linear-gradient(180deg, rgba(8,11,20,0.1) 0%, rgba(8,11,20,0.7) 100%)",
                     }}
                   />
-                  <i
-                    className={`bi ${post.icon}`}
-                    style={{ fontSize: "3.25rem", color: "#ffffff", position: "relative", zIndex: 1 }}
-                  />
+                  <div
+                    className="position-absolute d-flex gap-2"
+                    style={{ bottom: 10, left: 12, zIndex: 2 }}
+                  >
+                    {post.tools.map((logo, i) => (
+                      <span
+                        key={i}
+                        className="d-inline-flex align-items-center justify-content-center rounded-2 bg-white shadow-sm"
+                        style={{ width: 28, height: 28, padding: 4 }}
+                      >
+                        <img src={logo} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="p-4 d-flex flex-column flex-grow-1">

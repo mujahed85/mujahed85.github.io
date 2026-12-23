@@ -127,10 +127,26 @@ export default function Resume() {
                   Designing multi-cloud AI/ML, Generative AI, Big Data (PySpark, Databricks,
                   Delta Lake), and DevOps/CloudOps/SysOps platforms.
                 </li>
-                <li className="mb-0">
+                <li className="mb-3">
                   <strong className="text-white d-block">Corporate Lateral Technology Trainer</strong>
                   Delivering virtual interactive, onsite, and on-demand enterprise
                   programs with real-time case studies and hands-on labs.
+                </li>
+                <li className="mb-3">
+                  <strong className="text-white d-block">Academic &amp; Educational Leadership</strong>
+                  Member of the Educational Department at MIT Chhatrapati
+                  Sambhajinagar, mentoring and teaching 1,000+ students and
+                  working professionals.
+                </li>
+                <li className="mb-3">
+                  <strong className="text-white d-block">Global Training &amp; International Projects</strong>
+                  Delivered corporate technology training across multiple
+                  countries and contributed to international enterprise projects.
+                </li>
+                <li className="mb-0">
+                  <strong className="text-white d-block">Community Achievements</strong>
+                  Recognized AI &amp; Cloud contributor on StackOverflow and
+                  Microsoft Learn (232+ Badges, 39+ Trophies, Level 13th+).
                 </li>
               </ul>
             </div>
