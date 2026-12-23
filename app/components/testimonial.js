@@ -1,8 +1,11 @@
+"use client";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation, Pagination, Scrollbar } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css/scrollbar";
 
 const testimonials = [
   {
@@ -65,51 +68,81 @@ const testimonials = [
 
 export default function Testimonial() {
   return (
-    <section id="testimonial" className="testimonials services">
-      <div className="container">
-        <div className="section-header aos">
-          <div className="section-sub-head feature-head text-center">
-            <h2>Testimonial</h2>
-            <p>
-              Our students are working with companies. This partnership provides
-              them with a unique opportunity to apply their skills in a
-              real-world context, fostering both their academic and personal
-              growth.
-            </p>
-          </div>
-
-          <Swiper
-            modules={[Navigation, Pagination]}
-            navigation
-            pagination={{ clickable: true }}
-            spaceBetween={20}
-            breakpoints={{
-              0: { slidesPerView: 1 },
-              600: { slidesPerView: 2 },
-              1000: { slidesPerView: 3 },
-            }}
-          >
-            {testimonials.map((testimonial, index) => (
-              <SwiperSlide key={index}>
-                <div className="testimonial-item card-view">
-                  <div className="testimonial-img">
-                    <img src={testimonial.image} alt={testimonial.name} />
-                  </div>
-                  <h3>{testimonial.name}</h3>
-                  <h4>{testimonial.role}</h4>
-                  <div className="company-logo">
-                    <img src={testimonial.companyLogo} alt="Company Logo" />
-                  </div>
-                  <p className="testimonial-quote">
-                    <i className="fas fa-quote-left pe-2" />
-                    {testimonial.quote}
-                    <i className="fas fa-quote-right ps-2" />
-                  </p>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+    <section id="testimonials" className="dark-section-alt">
+      <div className="container" data-aos="fade-up">
+        <div className="text-center mx-auto mb-5" style={{ maxWidth: 740 }}>
+          <div className="eyebrow-pill mb-3">Testimonials</div>
+          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            Trusted by Engineers &amp; Enterprise Teams
+          </h2>
+          <p style={{ color: "#A7B1C5" }}>
+            Feedback from professionals applying architecture, DevOps, and GenAI
+            skills in global enterprise environments.
+          </p>
         </div>
+
+        <Swiper
+          modules={[Navigation, Pagination, Scrollbar]}
+          spaceBetween={24}
+          slidesPerView={1}
+          navigation
+          scrollbar={{ draggable: true }}
+          breakpoints={{
+            768: { slidesPerView: 2 },
+            1100: { slidesPerView: 3 },
+          }}
+          pagination={{ clickable: true }}
+          className="pb-5"
+        >
+          {testimonials.map((t, idx) => (
+            <SwiperSlide key={idx} className="h-auto">
+              <div className="dark-card p-4 h-100 d-flex flex-column">
+                <div className="d-flex justify-content-between align-items-start mb-3">
+                  <i
+                    className="bi bi-quote fs-2"
+                    style={{ color: "#4385FF", opacity: 0.7 }}
+                  />
+                  <div className="bg-white rounded-2 px-2 py-1">
+                    <img
+                      src={t.companyLogo}
+                      alt={t.role}
+                      style={{ height: 24, width: "auto", objectFit: "contain" }}
+                    />
+                  </div>
+                </div>
+
+                <p
+                  className="mb-4"
+                  style={{ color: "#F5F7FC", fontSize: "0.94rem", lineHeight: 1.7 }}
+                >
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+
+                <div className="mt-auto d-flex align-items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="rounded-circle"
+                    style={{
+                      width: 48,
+                      height: 48,
+                      objectFit: "cover",
+                      background: "rgba(67,133,255,0.15)",
+                    }}
+                  />
+                  <div>
+                    <div className="fw-bold" style={{ color: "#F5F7FC", fontSize: "0.94rem" }}>
+                      {t.name}
+                    </div>
+                    <div style={{ color: "#A7B1C5", fontSize: "0.8rem" }}>
+                      {t.role}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </section>
   );

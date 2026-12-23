@@ -1,5 +1,5 @@
 // app/layout.js (or .tsx)
-import { Open_Sans, Raleway, Poppins } from "next/font/google";
+import { Inter, Manrope, Open_Sans, Raleway, Poppins } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 
@@ -17,6 +17,20 @@ import "../public/assets/gallery-assets/css/bootstrap.min.css";
 import "../public/assets/gallery-assets/css/slicknav.min.css";
 import "../public/assets/gallery-assets/css/fresco.css";
 import "../public/assets/gallery-assets/css/slick.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 const openSans = Open_Sans({
   subsets: ["latin"],
@@ -40,25 +54,33 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "Mujahed Hussaini - Home",
+  metadataBase: new URL("https://mujahed85.github.io"),
+  title: "Mujahed Hussaini | Enterprise Data & AI Architect • Corporate Technology Trainer",
   description:
-    "I possess a proven track record in analyzing intricate datasets.",
+    "20+ years of experience in enterprise architecture, data engineering, AI, Generative AI, multi-cloud technologies, DevOps, and advanced corporate technical training.",
+  keywords: [
+    "Mujahed Hussaini",
+    "Enterprise Data Architect",
+    "AI Architect",
+    "Corporate Technology Trainer",
+    "Generative AI Training",
+    "Databricks",
+    "Multi-Cloud Architecture",
+    "DevOps",
+  ],
   openGraph: {
-    title: "Mujahed Hussaini",
-    description: "Mujahed Hussaini Portfolio",
+    title: "Mujahed Hussaini | Enterprise Data & AI Architect & Corporate Trainer",
+    description:
+      "Transforming Enterprise Technology Capabilities Through Architecture, Innovation & Advanced Technical Training.",
+    type: "website",
+    url: "https://mujahed85.github.io",
   },
-  keywords: ["IT Consultant"],
   icons: {
     icon: "/favicon.ico",
     apple: "/assets/img/apple-touch-icon.png",
   },
-  openGraph: {
-    title: "Mujahed Hussaini",
-  },
   other: {
-    viewport: "width=device-width, initial-scale=1.0",
-    charset: "utf-8",
-    'google': 'notranslate',
+    google: "notranslate",
   },
 };
 
@@ -66,7 +88,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${openSans.variable} ${raleway.variable} ${poppins.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${openSans.variable} ${raleway.variable} ${poppins.variable}`}
     >
       <body>
         <link rel="stylesheet" href="/assets/gallery-assets/css/style.css" />

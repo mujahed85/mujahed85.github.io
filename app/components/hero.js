@@ -1,69 +1,161 @@
-"use client ";
-import React, { useState, useRef } from "react";
+"use client";
+
+const trustLogos = [
+  "Facebook.png",
+  "IBM.png",
+  "Capgemini.png",
+  "Cognizant.png",
+  "shell.png",
+  "Techm.png",
+  "goldman.png",
+  "wellsfargo.png",
+  "EdgeVerve_Infosys_Logo.jpg",
+  "Fujitsu-Logo.svg.png",
+  "vodafone.jpg",
+  "Telstra_logo.webp",
+  "aditya-birla.png",
+  "tataPower.jpg",
+  "discovery-channel.png",
+  "GreatLearning.png",
+];
 
 export default function Hero() {
-  const audioRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const toggleAudio = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (audio.paused) {
-      audio.play();
-      setIsPlaying(true);
-    } else {
-      audio.pause();
-      setIsPlaying(false);
-    }
-  };
-
   return (
     <>
-      <section id="hero" className="d-flex flex-column justify-content-center">
-        <video id="background-video" autoPlay loop muted>
+      <section
+        id="hero"
+        className="position-relative d-flex align-items-center"
+        style={{
+          minHeight: "calc(100vh - 110px)",
+          paddingTop: "88px",
+          paddingBottom: "48px",
+          overflow: "hidden",
+        }}
+      >
+        {/* Original Background Video */}
+        <video
+          id="background-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            zIndex: 0,
+            opacity: 0.22,
+          }}
+        >
           <source src="assets/img/medi/C0003_NoAudio.mp4" type="video/mp4" />
         </video>
 
-        <audio ref={audioRef} autoPlay loop>
-          <source
-            src="assets/img/medi/lovex27s-serenade-valentines-day-188266.mp3"
-            type="audio/mp3"
-          />
-        </audio>
+        <div className="container position-relative" style={{ zIndex: 2 }}>
+          <div className="row align-items-center justify-content-center">
+            <div className="col-lg-10 text-center">
+              <div
+                className="d-inline-flex align-items-center gap-2 mb-3 fw-semibold text-uppercase"
+                style={{ fontSize: "0.78rem", letterSpacing: "0.08em", color: "#2563EB" }}
+              >
+                <span style={{ width: 24, height: 2, background: "#2563EB", display: "inline-block" }} />
+                ENTERPRISE TECHNOLOGY ARCHITECT &amp; CORPORATE TRAINER
+              </div>
 
-        <button
-          id="audio-control-btn"
-          onClick={toggleAudio}
-          aria-label="Toggle Audio"
-          style={{ background: "none", border: "none", cursor: "pointer" }}
-        >
-          {isPlaying ? (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
-              <path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z" />
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
-              <path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z" />
-            </svg>
-          )}
-        </button>
-        <div className="container" data-aos="zoom-in" data-aos-delay={100}>
-          <h1>Mujahed Hussaini</h1>
+              <h1
+                className="fw-bold mb-3"
+                style={{
+                  fontSize: "clamp(2.25rem, 4vw, 3.35rem)",
+                  lineHeight: 1.12,
+                  letterSpacing: "-0.03em",
+                  color: "#F5F7FC",
+                }}
+              >
+                Building Technology Expertise.
+                <span
+                  className="d-block mt-2 fst-italic fw-semibold"
+                  style={{
+                    color: "#2563EB",
+                    fontSize: "clamp(1.35rem, 2.2vw, 1.85rem)",
+                    lineHeight: 1.25,
+                    letterSpacing: "-0.015em",
+                  }}
+                >
+                  Empowering Future-Ready Teams.
+                </span>
+              </h1>
 
-          <div className="social-links">
-            <a href="https://topmate.io/mujahed" className="topmate">
-              <img
-                src="assets/img/topmate.svg"
-                style={{ width: "24px", height: "24px" }}
-                alt="Topmate"
-              />
-            </a>
-            <a href="https://in.linkedin.com/in/mujahed-h" className="linkedin">
-              <i className="bx bxl-linkedin" />
-            </a>
+              <p
+                className="mb-4 mx-auto"
+                style={{
+                  fontSize: "1rem",
+                  lineHeight: 1.7,
+                  color: "#A7B1C5",
+                  maxWidth: "640px",
+                }}
+              >
+                20+ years of experience in AI, Data Engineering, Cloud
+                Architecture and DevSecOps. Bridging industry expertise with
+                hands-on corporate training to build real-world technology
+                capabilities.
+              </p>
+
+              <div className="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#contact" className="btn-accent-gradient">
+                  Discuss Corporate Training <i className="bi bi-arrow-right" />
+                </a>
+                <a href="#expertise" className="btn-outline-dark-ui">
+                  Explore My Expertise
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Compact Trust & Corporate Experience Strip */}
+      <div
+        className="trust-strip-bar"
+        style={{
+          background: "var(--bg-secondary)",
+          borderTop: "1px solid var(--border-dark)",
+          borderBottom: "1px solid var(--border-dark)",
+          padding: "14px 0",
+        }}
+      >
+        <div className="container mb-2 text-center">
+          <span
+            style={{
+              fontSize: "0.7rem",
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              color: "var(--text-secondary)",
+              fontWeight: 600,
+            }}
+          >
+            Industrial, Corporate &amp; Retail Training Associations
+          </span>
+        </div>
+        <div className="marquee-wrapper">
+          <div className="marquee-track">
+            {[...trustLogos, ...trustLogos].map((file, idx) => (
+              <div
+                key={idx}
+                className="logo-tile-dark"
+                style={{ height: 48, minWidth: 100, padding: "6px 12px" }}
+              >
+                <img
+                  src={`assets/img/client-logo/${file}`}
+                  alt={file.replace(/\.[^/.]+$/, "")}
+                  style={{ maxHeight: 30 }}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </>
   );
 }

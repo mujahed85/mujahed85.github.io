@@ -1,23 +1,43 @@
+"use client";
+
+import { useState } from "react";
+
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [requirement, setRequirement] = useState("Corporate Training");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
   function submitForm(event) {
-    event.preventDefault(); // Prevent the default form submission
+    event.preventDefault();
 
-    var name = document.getElementById("name").value;
-    var message = document.getElementById("message").value;
-
-    // Check if fields are empty
     if (name.trim() === "" || message.trim() === "") {
-      alert("Please fill out all fields.");
-      return; // Exit the function if fields are empty
+      setStatus("error");
+      setErrorMessage("Please provide your name and message.");
+      return;
     }
 
-    // Replace 'YOUR_GOOGLE_FORM_URL' with your actual Google Form URL
-    var googleFormUrl =
+    setStatus("submitting");
+    setErrorMessage("");
+
+    const googleFormUrl =
       "https://script.google.com/macros/s/AKfycbzwgU8xQzHlsuwmWKlO6e90aXABwuyMbVc9YMQd994I4i7Wnoykuq_ZZNQdU4zBmGPDAA/exec";
 
-    var formData = new FormData();
+    const compiledMessage = [
+      company ? `Company: ${company}` : null,
+      email ? `Email: ${email}` : null,
+      requirement ? `Requirement: ${requirement}` : null,
+      `Message: ${message}`,
+    ]
+      .filter(Boolean)
+      .join(" | ");
+
+    const formData = new FormData();
     formData.append("entry.617381392", name);
-    formData.append("entry.1039351751", message);
+    formData.append("entry.1039351751", compiledMessage);
 
     fetch(googleFormUrl, {
       method: "POST",
@@ -25,108 +45,199 @@ export default function Contact() {
     })
       .then((response) => {
         if (response.ok) {
-          console.log("Form submitted successfully:", response);
-
-          // Clear the form values after successful submission
-          document.getElementById("name").value = "";
-          document.getElementById("message").value = "";
-
-          // Display success message on the page
-          alert("Form submitted successfully! Thank you.");
+          setName("");
+          setEmail("");
+          setCompany("");
+          setMessage("");
+          setStatus("success");
         } else {
-          console.error(
-            "Error submitting form. Server responded with:",
-            response.status
-          );
-          alert("Error submitting form. Please try again later.");
+          setStatus("error");
+          setErrorMessage("Error submitting form. Please try again later.");
         }
       })
-      .catch((error) => {
-        console.error("Error submitting form:", error);
-        alert("Error submitting form. Please try again later.");
+      .catch(() => {
+        setStatus("error");
+        setErrorMessage("Error submitting form. Please try again later.");
       });
   }
 
   return (
-    <>
-      {/* ======= Contact Section ======= */}
-      <section id="contact" className="contact">
-        <div className="container">
-          <div className="section-title">
-            <h2 className=" ">Contact</h2>
-          </div>
-          <div className="row mt-1">
-            <div className="col-lg-4">
-              <div className="info">
-                <div className="address">
-                  <i className="bi bi-geo-alt" />
-                  <h4>Location:</h4>
-                  <p>
-                    T9, Office Aids Building, STPI(Software Technology Park of
-                    India), MIDC Industrial Area, Chilkalthana, Aurangabad,
-                    Maharashtra 431007
+    <section id="contact" className="dark-section-alt">
+      <div className="container" data-aos="fade-up">
+        <div className="text-center mx-auto mb-5" style={{ maxWidth: 760 }}>
+          <div className="eyebrow-pill mb-3">Start a Conversation</div>
+          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            Let&apos;s Build Your Organization&apos;s Next Technology Capability.
+          </h2>
+          <p style={{ color: "#A7B1C5" }}>
+            Whether you are planning enterprise technology training,
+            architecture consulting or a customized learning engagement, let&apos;s
+            discuss how I can help.
+          </p>
+        </div>
+
+        <div className="row g-4">
+          {/* Contact Info */}
+          <div className="col-lg-4">
+            <div className="dark-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h4 className="fw-bold mb-4">Direct Contact</h4>
+                <div className="mb-4">
+                  <div className="small text-uppercase fw-semibold mb-1" style={{ color: "#36D6E8" }}>
+                    Email
+                  </div>
+                  <a
+                    href="mailto:mujahed.trainer@gmail.com"
+                    className="text-white text-decoration-none"
+                  >
+                    mujahed.trainer@gmail.com
+                  </a>
+                </div>
+                <div className="mb-4">
+                  <div className="small text-uppercase fw-semibold mb-1" style={{ color: "#36D6E8" }}>
+                    Phone
+                  </div>
+                  <a
+                    href="tel:+917219851089"
+                    className="text-white text-decoration-none"
+                  >
+                    +91-7219851089
+                  </a>
+                </div>
+                <div className="mb-4">
+                  <div className="small text-uppercase fw-semibold mb-1" style={{ color: "#36D6E8" }}>
+                    Location
+                  </div>
+                  <p className="mb-0" style={{ color: "#A7B1C5", fontSize: "0.88rem" }}>
+                    T9, Office Aids Building, STPI, MIDC Industrial Area,
+                    Chilkalthana, Aurangabad, Maharashtra 431007
                   </p>
                 </div>
-                <div className="email">
-                  <i className="bi bi-envelope" />
-                  <h4>Email:</h4>
-                  <p>mujahed.trainer@gmail.com</p>
-                </div>
-                <div className="phone">
-                  <i className="bi bi-phone" />
-                  <h4>Call:</h4>
-                  <p>+91-7219851089</p>
-                </div>
+              </div>
+
+              <div className="d-flex gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                <a
+                  href="https://in.linkedin.com/in/mujahed-h"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline-dark-ui py-2 px-3"
+                >
+                  <i className="bx bxl-linkedin" /> LinkedIn
+                </a>
+                <a
+                  href="https://topmate.io/mujahed"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline-dark-ui py-2 px-3"
+                >
+                  Topmate
+                </a>
               </div>
             </div>
-            <div className="col-lg-8 mt-5 mt-lg-0">
-              <form
-                action="#"
-                id="contact-form"
-                method="post"
-                role="form"
-                name="contact-form"
-                className="php-email-form"
-              >
-                <div className="row">
-                  <div className="col-md-12 form-group">
-                    <label htmlFor="name">Name:</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="name"
-                      name="name"
-                      autoComplete="name"
-                      required=""
-                    />
-                    <br />
-                  </div>
-                </div>
-                <div className="form-group mt-3">
-                  <label htmlFor="message">Message:</label>
-                  <textarea
-                    type="message"
-                    className="form-control"
-                    id="message"
-                    name="message"
-                    autoComplete="message"
-                    required=""
-                    rows={5}
-                    defaultValue={""}
+          </div>
+
+          {/* Conversion Form */}
+          <div className="col-lg-8">
+            <form onSubmit={submitForm} className="dark-card p-4 p-md-5">
+              <div className="row g-3">
+                <div className="col-md-6">
+                  <label htmlFor="name" className="form-label text-white small fw-semibold">
+                    Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    className="form-control bg-dark text-white border-secondary"
+                    placeholder="Your full name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
                   />
-                  <br />
                 </div>
-                <div className="text-center">
-                  <button id="btn" onClick={(e) => submitForm(e)}>
-                    Send
-                  </button>
+                <div className="col-md-6">
+                  <label htmlFor="email" className="form-label text-white small fw-semibold">
+                    Corporate Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    className="form-control bg-dark text-white border-secondary"
+                    placeholder="name@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
-              </form>
-            </div>
+                <div className="col-md-6">
+                  <label htmlFor="company" className="form-label text-white small fw-semibold">
+                    Company / Organization
+                  </label>
+                  <input
+                    type="text"
+                    id="company"
+                    className="form-control bg-dark text-white border-secondary"
+                    placeholder="Organization name"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                  />
+                </div>
+                <div className="col-md-6">
+                  <label htmlFor="requirement" className="form-label text-white small fw-semibold">
+                    Training / Consulting Requirement
+                  </label>
+                  <select
+                    id="requirement"
+                    className="form-select bg-dark text-white border-secondary"
+                    value={requirement}
+                    onChange={(e) => setRequirement(e.target.value)}
+                  >
+                    <option value="Corporate Training">Corporate Training</option>
+                    <option value="Generative AI & MLOps">Generative AI &amp; MLOps</option>
+                    <option value="Databricks & Data Engineering">Databricks &amp; Data Engineering</option>
+                    <option value="Multi-Cloud & DevOps">Multi-Cloud &amp; DevOps</option>
+                    <option value="Enterprise Architecture Consulting">Enterprise Architecture Consulting</option>
+                  </select>
+                </div>
+                <div className="col-12">
+                  <label htmlFor="message" className="form-label text-white small fw-semibold">
+                    Message *
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    className="form-control bg-dark text-white border-secondary"
+                    placeholder="Tell me about your team, technology stack, and goals..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              {status === "error" && (
+                <div className="alert alert-danger mt-3 mb-0 py-2" role="alert">
+                  {errorMessage}
+                </div>
+              )}
+              {status === "success" && (
+                <div className="alert alert-success mt-3 mb-0 py-2" role="alert">
+                  Thank you! Your enquiry has been sent successfully.
+                </div>
+              )}
+
+              <div className="mt-4">
+                <button
+                  type="submit"
+                  className="btn-accent-gradient"
+                  disabled={status === "submitting"}
+                >
+                  {status === "submitting" ? "Sending..." : "Start a Conversation"}{" "}
+                  <i className="bi bi-arrow-right" />
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-      </section>
-      {/* End Contact Section */}
-    </>
+      </div>
+    </section>
   );
 }

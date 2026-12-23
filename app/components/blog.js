@@ -1,167 +1,112 @@
 "use client";
 
-import BlogCard from "./blog/BlogCard";
+import Link from "next/link";
 
 const blogPosts = [
   {
-    image: "assets/img/icons/AI-Gen.jpeg",
+    icon: "bi-stars",
+    gradient: "linear-gradient(135deg, #2563EB 0%, #8865FF 100%)",
+    category: "Artificial Intelligence & GenAI",
     title: "Artificial Intelligence",
     description:
-      "AI blogs that publish cutting-edge research, tutorials, and news on machine learning, deep learning, NLP, and more.",
-    link: "blogs/ai",
+      "Cutting-edge research, tutorials, and enterprise insights on machine learning, deep learning, NLP, and Generative AI.",
+    link: "/insights/ai",
   },
   {
-    image: "assets/img/icons/bigData.png",
-    title: "Big Data Blogs",
+    icon: "bi-database-gear",
+    gradient: "linear-gradient(135deg, #0891B2 0%, #36D6E8 100%)",
+    category: "Data Engineering & Databricks",
+    title: "Big Data Insights",
     description:
-      "The article lists renowned big data blogs widely read by industry experts and clients. Learn about data lakes and more.",
-    link: "blogs/bigdata",
+      "Renowned big data architecture articles covering data lakes, Spark, Databricks, and scalable analytics.",
+    link: "/insights/bigdata",
   },
   {
-    image: "assets/img/icons/aws-azure-google-1.webp",
-    title: "Cloud Blogs",
+    icon: "bi-clouds",
+    gradient: "linear-gradient(135deg, #4385FF 0%, #1D4ED8 100%)",
+    category: "Cloud Architecture",
+    title: "Cloud Insights",
     description:
-      "Explore AWS blogs to learn about Amazon Web Services like Lambda, Amplify, DynamoDB, RDS, and more.",
-    link: "blogs/cloud",
+      "Explore multi-cloud engineering across AWS, Azure, and GCP—from serverless compute to enterprise data services.",
+    link: "/insights/cloud",
   },
   {
-    image: "assets/img/icons/dev(fsd).png",
-    title: "DevOps Blogs",
+    icon: "bi-infinity",
+    gradient: "linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)",
+    category: "DevOps & Platform Engineering",
+    title: "DevOps Insights",
     description:
-      "The best DevOps engineers are constantly learning. Here are the top 12 blogs to help you level up your DevOps skills.",
-    link: "blogs/devops",
+      "Practical guides on CI/CD, Kubernetes, Infrastructure as Code, and modern platform engineering.",
+    link: "/insights/devops",
   },
 ];
 
 export default function Blog() {
   return (
-    <>
-      {/* ======= blog Section ======= */}
-      <section id="blog" className="services">
-        <div className="container">
-          <div className="section-title">
-            <h2 className=" ">Blog's</h2>
-            <p className="just-align">
-              "Welcome to the hub of IT insights, where the world of technology
-              unfolds. In this blog section, dive into a curated collection of
-              articles covering the latest trends, best practices, and
-              innovations in the realm of Information Technology. Join me in
-              exploring the ever-evolving landscape of IT, from coding gems to
-              cybersecurity strategies. Let's navigate the digital frontier
-              together, unlocking knowledge and fostering a community of IT
-              enthusiasts and professionals."
-            </p>
-          </div>
-          {/* <div class="col-lg-3">
-      <div class="card" style="width: 16rem; padding: 25px;">
-        <img src="assets/img/icons/aws-azure-google-1.webp" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title"><b>(AWS, Azure, GCP)</b></h5>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">AWS</li>
-            <li class="list-group-item">Azure</li>
-            <li class="list-group-item">GCP </li>                  
-          </ul>
-      </div>
-    </div>
-
-    <div class="col-lg-3 ">
-      <div class="card " style="width: 18rem; padding: 25px;">
-        <img src="assets/img/icons/os.jpg" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title"><b>Ops (Core)</b></h5>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">Linux</li>
-            <li class="list-group-item">Python</li>
-            <li class="list-group-item">Git </li>
-            <li class="list-group-item">SQL </li>
-          </ul>
-          
-      </div>
-    </div>          
-
-    <div class="col-lg-3">
-      <div class="card" style="width: 18rem; padding: 25px;">
-        <img src="assets/img/icons/bigData.png" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title"><b>Big Data(Data Brikcs, Spark)</b></h5>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">DataBricks</li>
-            <li class="list-group-item">Python</li>
-            <li class="list-group-item">Data Processing </li>
-            <li class="list-group-item">Data Storage </li>
-            <li class="list-group-item">Data Warehousing</li>
-          </ul>   
-      </div>
-    </div> 
-
-    <div class="col-lg-3">
-      <div class="card" style="width: 16rem; padding: 25px;">
-        <img src="assets/img/icons/aws-azure-google-1.webp" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title"><b>Ops (Automation)</b></h5>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">DevOps </li>
-            <li class="list-group-item">SysOps </li>
-            <li class="list-group-item">DevSec Ops </li>
-            <li class="list-group-item">Cloud Ops </li>
-            <li class="list-group-item">MLOps </li>
-            <li class="list-group-item">AIOps </li>
-          </ul>
-      </div>
-    </div>
-
-    <div class="col-lg-3">
-      <div class="card" style="width: 16rem; padding: 25px;">
-        <img src="assets/img/icons/aws-azure-google-1.webp" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title"><b>Dev (FSD)</b></h5>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">Python (Flask, DJango,)</li>
-            <li class="list-group-item">Java (SpringBoot, Maven,)</li>
-            <li class="list-group-item">Go </li>
-            <li class="list-group-item">kotlin </li>
-            <li class="list-group-item">MERN </li>
-            <li class="list-group-item">MEAN </li>
-          </ul>
-      </div>
-    </div>
-
-    <div class="col-lg-3 ">
-      <div class="card" style="width: 18rem; padding: 25px;">
-        <img src="assets/img/icons/AI-Gen.jpeg" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title"><b>Artificial Intelligence(Gen-AI)</b></h5>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">Machine Learning Framework's</li>
-            <li class="list-group-item">Deep Learning Framework's</li>
-            <li class="list-group-item">Natural Language Processing (NLP) </li>
-            <li class="list-group-item">AI Chatbots and Virtual Assistants</li>
-          </ul>
-      </div>
-    </div>
-  </div> 
-
-
-
-
-</div>*/}
+    <section id="insights" className="dark-section">
+      <div className="container" data-aos="fade-up">
+        <div className="text-center mx-auto mb-5" style={{ maxWidth: 760 }}>
+          <div className="eyebrow-pill mb-3">Insights &amp; Knowledge Hub</div>
+          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            Technical Insights &amp; Architecture Articles
+          </h2>
+          <p style={{ color: "var(--text-secondary)" }}>
+            Curated articles covering AI, Generative AI, Big Data, Multi-Cloud
+            Architecture, and DevOps engineering.
+          </p>
         </div>
-      </section>
-      <section className="blogs-card">
-        <div className="row">
-          {blogPosts.map((post, index) => (
-            <BlogCard key={index} {...post} />
+
+        <div className="row g-4">
+          {blogPosts.map((post, idx) => (
+            <div key={idx} className="col-lg-3 col-md-6">
+              <div className="dark-card overflow-hidden h-100 d-flex flex-column">
+                {/* Trendy Gradient & Architectural Icon Banner */}
+                <div
+                  className="d-flex align-items-center justify-content-center position-relative"
+                  style={{
+                    height: 150,
+                    background: post.gradient,
+                    overflow: "hidden",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22), transparent 60%)",
+                    }}
+                  />
+                  <i
+                    className={`bi ${post.icon}`}
+                    style={{ fontSize: "3.25rem", color: "#ffffff", position: "relative", zIndex: 1 }}
+                  />
+                </div>
+
+                <div className="p-4 d-flex flex-column flex-grow-1">
+                  <span
+                    className="mb-2 fw-semibold"
+                    style={{ fontSize: "0.74rem", color: "#36D6E8", textTransform: "uppercase" }}
+                  >
+                    {post.category}
+                  </span>
+                  <h4 className="fs-5 fw-bold mb-2">{post.title}</h4>
+                  <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem" }} className="mb-4">
+                    {post.description}
+                  </p>
+                  <Link
+                    href={post.link}
+                    className="mt-auto fw-semibold text-decoration-none"
+                    style={{ color: "#4385FF", fontSize: "0.9rem" }}
+                  >
+                    Read Articles <i className="bi bi-arrow-right ms-1" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
-      </section>
-      {/* End blog Section */}
-    </>
+      </div>
+    </section>
   );
 }

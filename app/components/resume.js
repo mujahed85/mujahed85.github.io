@@ -1,169 +1,226 @@
 "use client";
 
-import Summary from "./resume/Summary";
-import Tools from "./resume/Tools";
-import Cloud from "./resume/Cloud";
+import { useState, useEffect, useRef } from "react";
+
+const industrialLogos = [
+  "Facebook.png", "discovery-channel.png", "mtdata.png", "suez.png",
+  "appatura.png", "fd-logo-2021-1.svg", "npr-logo.png", "novel-ogo.png",
+  "reznext.png", "ait-logo.png", "nielet.png", "arizona.png",
+  "itbees-logo.png", "hihilent-logo.jpg", "mced.png", "sfk-logo.png",
+  "goldman.png", "johnhancock.png", "wellsfargo.png", "pimco.png",
+];
+
+const corporateLogos = [
+  "IBM.png", "Capgemini.png", "Cognizant.png", "Nokia-Logo.wine.png",
+  "vodafone.jpg", "Vodafone_Logo.png", "Telstra_logo.webp", "shell.png",
+  "Techm.png", "aditya-birla.png", "tataPower.jpg", "ITC.png",
+  "ltiM.png", "ZenSar.jpg", "EdgeVerve_Infosys_Logo.jpg", "Fujitsu-Logo.svg.png",
+  "nse.png", "ujjivan.png", "bank-of-tanzania-white.png", "PDO.png",
+  "EXL.png", "johnDeere.avif", "Oxy.png", "Incedo.png",
+  "GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png",
+  "Reventure.png", "cyforislogo-.png", "sonicbolt.png", "rexor-logo.jpeg",
+  "pepkor.png", "VTEST-LOGO-PNG.png", "healthcare-pharmaceuticals-1646306545[1].png", "bse.png",
+  "irclass.png",
+];
+
+const retailLogos = [
+  "GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png",
+  "Reventure.png", "VTEST-LOGO-PNG.png",
+];
+
+function AnimatedCounter({ target, suffix = "+" }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let started = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !started) {
+          started = true;
+          const duration = 900;
+          const startTime = performance.now();
+          const step = (now) => {
+            const progress = Math.min((now - startTime) / duration, 1);
+            setCount(Math.floor(progress * target));
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
+  );
+}
 
 export default function Resume() {
-  return (
-    <section id="resume" className="resume">
-      <div className="container" data-aos="fade-up">
+  const [logoTab, setLogoTab] = useState("corporate");
 
-        {/* PROFILE */}
-        <div className="section-title">
-          <h2>Profile</h2>
-          <p className="just-align">
-            As a seasoned professional, I bring extensive experience across
-            diverse industries and technologies, specializing in industrial
-            operations and corporate training. My portfolio of clients includes
-            tech giants like Facebook, Appatura, and Discovery.
+  const activeLogos =
+    logoTab === "industrial"
+      ? industrialLogos
+      : logoTab === "retail"
+      ? retailLogos
+      : corporateLogos;
+
+  return (
+    <section id="experience" className="dark-section">
+      <div className="container" data-aos="fade-up">
+        {/* Achievement Showcase */}
+        <div className="text-center mx-auto mb-5" style={{ maxWidth: 760 }}>
+          <div className="eyebrow-pill mb-3">Credentials &amp; Impact</div>
+          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            Professional Experience &amp; Verified Achievements
+          </h2>
+          <p style={{ color: "#A7B1C5" }}>
+            Two decades of enterprise architecture, lateral corporate training,
+            and recognized community contributions.
           </p>
         </div>
 
-        <div className="row">
-
-          {/* LEFT COLUMN */}
-          <div className="col-lg-6">
-            <h3 className="resume-title">
-              <div className="icon-size">
-                <img src="assets/img/icons/contract.png" alt="Summary" />
+        {/* Animated Counters */}
+        <div className="row g-4 mb-5">
+          {[
+            { value: 20, label: "Years of Professional Experience", color: "#4385FF" },
+            { value: 200, label: "Microsoft Learn Badges", color: "#36D6E8" },
+            { value: 35, label: "Microsoft Learn Trophies", color: "#8865FF" },
+            { value: 12, label: "Microsoft Learn Level", color: "#4385FF" },
+          ].map((stat, idx) => (
+            <div key={idx} className="col-lg-3 col-6">
+              <div className="dark-card p-4 text-center h-100">
+                <div
+                  className="fw-bold mb-1"
+                  style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", color: stat.color }}
+                >
+                  <AnimatedCounter target={stat.value} />
+                </div>
+                <div style={{ fontSize: "0.86rem", color: "#A7B1C5" }}>
+                  {stat.label}
+                </div>
               </div>
-              Summary
-            </h3>
-            <Summary />
-            <Tools />
-            <Cloud />
+            </div>
+          ))}
+        </div>
+
+        {/* Career & Credential Highlights */}
+        <div className="row g-4 mb-5">
+          <div className="col-lg-6">
+            <div className="dark-card p-4 h-100">
+              <h4 className="fw-bold mb-3">
+                <i className="bi bi-briefcase me-2" style={{ color: "#4385FF" }} />
+                Architecture &amp; Training Leadership
+              </h4>
+              <ul className="list-unstyled mb-0" style={{ color: "#A7B1C5", fontSize: "0.92rem" }}>
+                <li className="mb-3">
+                  <strong className="text-white d-block">Enterprise Data &amp; AI Architect</strong>
+                  Designing multi-cloud AI/ML, Generative AI, Big Data (PySpark, Databricks,
+                  Delta Lake), and DevOps/CloudOps/SysOps platforms.
+                </li>
+                <li className="mb-0">
+                  <strong className="text-white d-block">Corporate Lateral Technology Trainer</strong>
+                  Delivering virtual interactive, onsite, and on-demand enterprise
+                  programs with real-time case studies and hands-on labs.
+                </li>
+              </ul>
+            </div>
           </div>
 
-          {/* RIGHT COLUMN */}
           <div className="col-lg-6">
-
-            {/* INDUSTRIAL EXPERIENCE */}
-            <h3 className="resume-title">
-              <div className="icon-size">
-                <img src="assets/img/icons/briefcase.png" alt="Industrial" />
-              </div>
-              INDUSTRIAL WORKING EXPERIENCE
-            </h3>
-
-            <div className="resume-item">
-              <ul className="disc">
+            <div className="dark-card p-4 h-100">
+              <h4 className="fw-bold mb-3">
+                <i className="bi bi-patch-check me-2" style={{ color: "#36D6E8" }} />
+                Certifications
+              </h4>
+              <ul className="list-unstyled mb-0" style={{ fontSize: "0.88rem", color: "#A7B1C5" }}>
                 {[
-                  ["Facebook.png", "discovery-channel.png", "mtdata.png", "suez.png"],
-                  ["appatura.png", "fd-logo-2021-1.svg", "npr-logo.png", "novel-ogo.png"],
-                  ["reznext.png", "ait-logo.png", "nielet.png", "arizona.png"],
-                  ["itbees-logo.png", "hihilent-logo.jpg", "mced.png", "sfk-logo.png"],
-                  ["goldman.png", "johnhancock.png", "wellsfargo.png", "pimco.png"],
-                ].map((row, idx) => (
-                  <li key={idx}>
-                    {row.map((file, i) => (
-                      <img
-                        key={i}
-                        className="client-logo"
-                        src={`assets/img/client-logo/${file}`}
-                        alt={file}
-                      />
-                    ))}
+                  { name: "Databricks Certified Data Engineer Professional", badge: "assets/img/certifications/databricks-de.png" },
+                  { name: "Certified Designing Microsoft Azure Infrastructure Solutions (AZ-305)", badge: "assets/img/certifications/azure-305.png" },
+                  { name: "Certified AWS Solution Architect (SA-C03)", badge: "assets/img/certifications/aws-sa-c03.png" },
+                  { name: "Certified GenAI From Databricks", badge: "assets/img/certifications/databricks-genai.png" },
+                  { name: "Certified GenAI (Generative Artificial Intelligence) from SAP — 96.70%", badge: "assets/img/certifications/sap-genai.png" },
+                  { name: "Certified Copilot in GitHub (GH-300)", badge: "assets/img/certifications/github-copilot.png" },
+                  { name: "Certified AWS Code Whisper (AWS Q Developer)", badge: "assets/img/certifications/aws-codewhisperer.png" },
+                  { name: "Certified Professional OCI Gen AI", badge: "assets/img/certifications/oci-genai.png" },
+                  { name: "Oracle Cloud Infrastructure Architect (OCI)", badge: "assets/img/certifications/oci-architect.png" },
+                  { name: "Certifications in Python (PCAP, PT101, PT102, PCPP, PCEP)", badge: "assets/img/certifications/python-cert.png" },
+                ].map((cert, idx) => (
+                  <li key={idx} className="mb-2 d-flex align-items-center justify-content-between gap-2 py-1 tech-pill-motion" style={{ borderBottom: "1px solid var(--border-dark)" }}>
+                    <span>{cert.name}</span>
+                    <img
+                      src={cert.badge}
+                      alt={cert.name}
+                      style={{ width: 32, height: 32, objectFit: "contain", borderRadius: 6, flexShrink: 0 }}
+                    />
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
 
-            {/* CORPORATE TRAINING EXPERIENCE */}
-            <h3 className="resume-title">
-              <div className="icon-size">
-                <img src="assets/img/icons/hand-shake.png" alt="Corporate" />
+        {/* Categorized Client Portfolio */}
+        <div className="pt-3">
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+              <h3 className="fw-bold mb-1">Corporate Training &amp; Client Portfolio</h3>
+              <p className="mb-0" style={{ color: "#A7B1C5", fontSize: "0.92rem" }}>
+                Organizations and training partners across industrial, corporate, and retail engagements.
+              </p>
+            </div>
+            <div className="d-flex flex-wrap gap-2">
+              {[
+                { id: "corporate", label: "Corporate Training" },
+                { id: "industrial", label: "Industrial Experience" },
+                { id: "retail", label: "Retail Training" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setLogoTab(tab.id)}
+                  className="btn btn-sm px-3 py-2 rounded-pill"
+                  style={{
+                    background:
+                      logoTab === tab.id
+                        ? "linear-gradient(135deg, #4385FF 0%, #8865FF 100%)"
+                        : "rgba(21,30,48,0.8)",
+                    color: logoTab === tab.id ? "#fff" : "#A7B1C5",
+                    border: "1px solid rgba(255,255,255,0.1)",
+                    fontWeight: 600,
+                  }}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))",
+              gap: "14px",
+            }}
+          >
+            {activeLogos.map((file, i) => (
+              <div key={i} className="logo-tile-dark">
+                <img
+                  src={`assets/img/client-logo/${file}`}
+                  alt={file.replace(/\.[^/.]+$/, "")}
+                  loading="lazy"
+                />
               </div>
-              CORPORATE TRAINING EXPERIENCE
-            </h3>
-
-            <div className="resume-item">
-              <ul className="disc">
-                {[
-                    ["IBM.png", "Capgemini.png", "Cognizant.png", "Nokia-Logo.wine.png"],
-                    ["vodafone.jpg", "Vodafone_Logo.png", "Telstra_logo.webp", "shell.png"],
-                    ["Techm.png", "aditya-birla.png", "tataPower.jpg", "ITC.png"],
-                    ["ltiM.png", "ZenSar.jpg", "EdgeVerve_Infosys_Logo.jpg", "Fujitsu-Logo.svg.png"],
-                    ["nse.png", "ujjivan.png", "bank-of-tanzania-white.png", "PDO.png"],
-                    ["EXL.png", "johnDeere.avif", "Oxy.png", "Incedo.png"],
-                    ["GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png"],
-                    ["Reventure.png", "cyforislogo-.png", "sonicbolt.png", "rexor-logo.jpeg"],
-                    ["pepkor.png", "VTEST-LOGO-PNG.png", "healthcare-pharmaceuticals-1646306545[1].png", "bse.png"],
-                    ["irclass.png"],
-                ].map((row, idx) => (
-                  <li
-                    key={idx}
-                    style={{
-                      justifyContent: row.length < 4 ? "center" : "flex-start",
-                    }}
-                  >
-                    {row.map((file, i) => (
-                      <img
-                        key={i}
-                        className="client-logo"
-                        src={`assets/img/client-logo/${file}`}
-                        alt={file}
-                      />
-                    ))}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* RETAIL TRAINING */}
-            <h3 className="resume-title">
-              <div className="icon-size">
-                <img src="assets/img/icons/computer-icons-training-share-icon.png" alt="Retail" />
-              </div>
-              RETAIL TRAINING EXPERIENCE
-            </h3>
-
-            <div className="resume-item">
-              <ul className="disc">
-                {[
-                  ["starAgile.png", "big-class-logo.png", "sunBeam.png", "Apg.jpg"],
-                  ["DurgaSoft.png", "sdbi.jpeg", "vpkbiet.webp", "KCT-Coimbatore-logo.jpeg"],
-                  ["SVR-logo.jpeg", "bharati-vidyapeeth-deemed-university-pune.png", "sakalmedia.jpeg", "bhartiy vidyapith pune.jpeg"],
-                  ["cmr.jpeg", "KJCOE.jpeg", "BATU_logo.png", "ria-logo1.png"],
-                  ["DOEACC_Logo.jpg"],
-                ].map((row, idx) => (
-                  <li key={idx}>
-                    {row.map((file, i) => (
-                      <img
-                        key={i}
-                        className="client-logo"
-                        src={`assets/img/client-logo/${file}`}
-                        alt={file}
-                      />
-                    ))}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* EDUCATION */}
-            <h3 className="resume-title">
-              <div className="icon-size">
-                <img src="assets/img/icons/book.png" alt="Education" />
-              </div>
-              Education
-            </h3>
-
-            <div className="resume-item">
-              <h4>MCA (ZITS, BAMU)</h4>
-              <h5>3 Years Post Graduation</h5>
-            </div>
-
-            <div className="resume-item">
-              <h4>BCS (TPICIT, BAMU)</h4>
-              <h5>Graduation in Computer Professional</h5>
-            </div>
-
-            <div className="resume-item">
-              <h4>BSc (MAC)</h4>
-              <h5>Computer Science</h5>
-            </div>
-
+            ))}
           </div>
         </div>
       </div>

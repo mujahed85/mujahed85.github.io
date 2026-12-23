@@ -19,6 +19,18 @@ export default function Gallery() {
 
   const photos = [
     {
+      src: "/assets/img/gallary/training-session-1.jpg",
+      width: 800,
+      height: 600,
+      alt: "Corporate Training Session - Boardroom",
+    },
+    {
+      src: "/assets/img/gallary/training-session-2.jpg",
+      width: 800,
+      height: 600,
+      alt: "Corporate Training Session - Workshop",
+    },
+    {
       src: "/assets/img/Mujahed/SelectedImages/Gallery/Hindalco Aditya birla Nirmaan Project Application Modernization.jpeg",
       width: 800,
       height: 600,
