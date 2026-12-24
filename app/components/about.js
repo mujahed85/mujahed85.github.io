@@ -11,35 +11,35 @@ export default function About() {
               <img
                 src="assets/img/medi/DSC09899.jpg"
                 alt="Mujahed Hussaini — Enterprise Architect & Corporate Trainer"
-                className="img-fluid w-100 rounded-3 mb-3"
+                className="img-fluid w-100 rounded-3 mb-3 hero-float-motion"
                 style={{ height: 340, objectFit: "cover", objectPosition: "top" }}
               />
               <div className="row g-2 text-center">
-                <div className="col-4">
+                <div className="col-4" data-aos="fade-up" data-aos-delay="50">
                   <div
-                    className="p-2 rounded-3"
+                    className="p-2 rounded-3 tech-pill-motion"
                     style={{ background: "rgba(67,133,255,0.1)", border: "1px solid rgba(67,133,255,0.2)" }}
                   >
                     <div className="fw-bold fs-5" style={{ color: "#4385FF" }}>20+</div>
-                    <div style={{ fontSize: "0.72rem", color: "#A7B1C5" }}>Years Exp.</div>
+                    <div style={{ fontSize: "0.72rem", color: "var(--text-secondary)" }}>Years Exp.</div>
                   </div>
                 </div>
-                <div className="col-4">
+                <div className="col-4" data-aos="fade-up" data-aos-delay="120">
                   <div
-                    className="p-2 rounded-3"
+                    className="p-2 rounded-3 tech-pill-motion"
                     style={{ background: "rgba(136,101,255,0.1)", border: "1px solid rgba(136,101,255,0.2)" }}
                   >
                     <div className="fw-bold fs-5" style={{ color: "#8865FF" }}>200+</div>
-                    <div style={{ fontSize: "0.72rem", color: "#A7B1C5" }}>MS Badges</div>
+                    <div style={{ fontSize: "0.72rem", color: "var(--text-secondary)" }}>MS Badges</div>
                   </div>
                 </div>
-                <div className="col-4">
+                <div className="col-4" data-aos="fade-up" data-aos-delay="190">
                   <div
-                    className="p-2 rounded-3"
+                    className="p-2 rounded-3 tech-pill-motion"
                     style={{ background: "rgba(54,214,232,0.1)", border: "1px solid rgba(54,214,232,0.2)" }}
                   >
                     <div className="fw-bold fs-5" style={{ color: "#36D6E8" }}>35+</div>
-                    <div style={{ fontSize: "0.72rem", color: "#A7B1C5" }}>Trophies</div>
+                    <div style={{ fontSize: "0.72rem", color: "var(--text-secondary)" }}>Trophies</div>
                   </div>
                 </div>
               </div>
@@ -56,7 +56,7 @@ export default function About() {
               Bridging Enterprise Architecture, Emerging Technologies &amp; Human Capability.
             </h2>
 
-            <p style={{ color: "#A7B1C5", fontSize: "1.02rem", lineHeight: 1.75 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1.02rem", lineHeight: 1.75 }}>
               With over two decades of expertise as a Data Platform Architect,
               AI/ML Specialist, and DevOps, CloudOps, and SysOps practitioner, I
               help enterprises design resilient data and AI systems while
@@ -92,7 +92,7 @@ export default function About() {
               <a href="#experience" className="btn-accent-gradient">
                 Explore Full Profile <i className="bi bi-arrow-right" />
               </a>
-              <span style={{ fontSize: "0.86rem", color: "#A7B1C5" }}>
+              <span style={{ fontSize: "0.86rem", color: "var(--text-secondary)" }}>
                 <i className="bi bi-geo-alt me-1" style={{ color: "#4385FF" }} />
                 Mumbai (MH), India • Global Delivery
               </span>
