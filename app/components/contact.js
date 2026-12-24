@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -10,6 +10,20 @@ export default function Contact() {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    const handler = (e) => {
+      const { domain, complexity, audience, delivery } = e.detail || {};
+      if (domain) {
+        setRequirement("Corporate Training");
+        setMessage(
+          `Training Enquiry:\n• Domain: ${domain}\n• Complexity: ${complexity}\n• Audience: ${audience}\n• Delivery Model: ${delivery}\n\nAdditional details: `
+        );
+      }
+    };
+    window.addEventListener("trainingEnquiry", handler);
+    return () => window.removeEventListener("trainingEnquiry", handler);
+  }, []);
 
   function submitForm(event) {
     event.preventDefault();

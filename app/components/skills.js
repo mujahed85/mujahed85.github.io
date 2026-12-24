@@ -319,6 +319,114 @@ export default function Skills() {
             </div>
           </div>
         </div>
+
+        {/* Complete Technical Skills Matrix (Original Vast Showcase in Modern Style) */}
+        <div className="mt-5">
+          <div className="text-center mb-4">
+            <h3 className="fw-bold">Complete Technical Skills Matrix</h3>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.94rem" }}>
+              Comprehensive breakdown across Programming, Databases, Multi-Cloud, Big Data, DevOps, and Security.
+            </p>
+          </div>
+          <div className="row g-4">
+            {[
+              {
+                title: "Programming & Scripting",
+                icon: "bi-code-slash",
+                color: "#4385FF",
+                items: [
+                  "Python (Basic to Advance: OOP, Design Patterns, Decorators, Metaclasses, Flask, FastAPI, Django, Gunicorn, Boto3, AWS CDK, NumPy, Pandas, TensorFlow, PyTorch, JAX, Hugging Face, DeepSpeed)",
+                  "Scala (Basic to Advance: Pattern Matching, Traits, Concurrency, Akka/SBT, Implicits, Monads, Functors, Effect Systems)",
+                  "Java (Core & Advance), MS.Net (VB.Net, C#.Net, ADO.Net, LINQ, MVC, MVVM), Node.js",
+                  "Scripting & Data Formats: PowerShell, Linux Shell Scripting, JSON, YAML, XML, Big Data Scala & R",
+                ],
+              },
+              {
+                title: "Databases, Vector & Search Stores",
+                icon: "bi-database",
+                color: "#36D6E8",
+                items: [
+                  "SQL & PL/SQL (DML, DDL, Joins, Subqueries, Cursors, Procedures, Triggers, Indexes)",
+                  "RDBMS & Data Warehouses: MySQL, SQL Server, PostgreSQL, Snowflake, Azure Synapse Analytics, GCP BigQuery, Azure OneLake Fabric, AWS Redshift",
+                  "Key-Value & Time Series: Redis, Riak, Amazon DynamoDB, InfluxDB, TimescaleDB, Prometheus, OpenTSDB",
+                  "Vector & Search Databases: Pinecone, Weaviate, FAISS, Milvus, Qdrant, Vespa, Elasticsearch, Apache Solr, Logstash, Kibana",
+                  "Distributed Storage: Hadoop HDFS, Amazon S3, Google Cloud Storage",
+                ],
+              },
+              {
+                title: "Multi-Cloud (AWS, Azure, GCP & Twilio)",
+                icon: "bi-clouds",
+                color: "#8865FF",
+                items: [
+                  "AWS: EC2, Lambda, ECS, EKS, S3, EBS, EFS, CloudFormation, CloudWatch, VPC, API Gateway, IAM, Route53, RDS, DynamoDB, Glue, Redshift, SageMaker, Athena, EMR, Kinesis, QuickSight, CodePipeline",
+                  "Microsoft Azure: VMs, Azure Functions, App Service, Blob Storage, Data Lake Gen2, Synapse Analytics, OneLake, Azure Data Fabric, HDInsight, Databricks, Azure DevOps, VNet, Entra ID / AD, SSO",
+                  "GCP: Compute Engine, App Engine, GKE, Cloud Functions, Cloud Storage, Cloud SQL, Dataflow, BigQuery, Dataproc, Vertex AI, Vision/Speech/NLP APIs",
+                  "Tele Cloud (Twilio): Serverless Functions, Autopilot, TaskRouter, Flex UI, Interactive IVR, Programmable SMS/Voice",
+                ],
+              },
+              {
+                title: "Big Data (Hadoop, Spark & Databricks)",
+                icon: "bi-hdd-stack",
+                color: "#F59E0B",
+                items: [
+                  "Hadoop: Apache Hadoop Ecosystem, MapReduce & HDFS Architecture, Ambari & Cloudera Administration",
+                  "Apache Spark: Core, PySpark, Spark SQL, Scala Spark, DAG Scheduler, Catalyst & Cost-Based Optimizer, Broadcast & Accumulators",
+                  "Databricks: E2 Runtime Architecture, Unity Catalog, Execution Plans, CI/CD on Databricks, Delta Lakehouse & Engine, MLflow Model Tracking & Drift Monitoring",
+                ],
+              },
+              {
+                title: "DevOps, Containers & Platform Engineering",
+                icon: "bi-infinity",
+                color: "#10B981",
+                items: [
+                  "Containers: Docker, Docker Compose, Docker Swarm, Kubernetes, AWS (ECS, ECR), Azure (AKS, ACR), GCP (GKE)",
+                  "CI/CD & IaC: GitHub, Bitbucket, GitLab, Jenkins, Terraform, Ansible, Chef, Puppet, Octopus Deploy",
+                  "Monitoring & Testing: Prometheus, Dynatrace, Splunk, Datadog, Selenium, CloudRepo",
+                ],
+              },
+              {
+                title: "Power Platform, Security & APIs",
+                icon: "bi-shield-check",
+                color: "#4385FF",
+                items: [
+                  "Microsoft Power Platform: Power BI, Power Apps, MS BI, Power Automate (AI Builder, Data Connectors, Dataverse)",
+                  "System & Cloud Security: SSL/TLS, VPN, Firewall, Penetration Testing, AWS (KMS, IAM, GuardDuty, Inspector), Azure (VNet, NSG, Key Vault)",
+                  "REST API & OS: Postman, JSON, XML, XSLT, XSD • UNIX, Linux (Ubuntu, Alpine, CentOS, RedHat), macOS, Windows",
+                ],
+              },
+            ].map((group, gIdx) => (
+              <div key={group.title} className="col-lg-6" data-aos="fade-up" data-aos-delay={gIdx * 60}>
+                <div className="dark-card p-4 h-100 tech-pill-motion">
+                  <h5 className="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i className={`bi ${group.icon}`} style={{ color: group.color }} />
+                    {group.title}
+                  </h5>
+                  <ul className="list-unstyled mb-0" style={{ fontSize: "0.86rem", color: "var(--text-secondary)" }}>
+                    {group.items.map((item, idx) => {
+                      const colonIdx = item.indexOf(":");
+                      const hasLabel = colonIdx !== -1;
+                      const label = hasLabel ? item.slice(0, colonIdx) : null;
+                      const rest = hasLabel ? item.slice(colonIdx + 1) : item;
+                      return (
+                        <li key={idx} className="mb-2 d-flex align-items-start gap-2">
+                          <i className="bi bi-chevron-right mt-1" style={{ color: group.color, flexShrink: 0, fontSize: "0.75rem" }} />
+                          <span>
+                            {label && (
+                              <strong style={{ color: "var(--text-primary)", fontWeight: 700 }}>
+                                {label}:
+                              </strong>
+                            )}
+                            {rest}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ import BlogContent from '../../BlogContent';
 import Header from '@/app/components/header';
 
 const blogsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'posts/data/blogs.json'), 'utf8'));
-const allSlugs = blogsData.filter(post => post.tags && post.tags.some(tag => tag.toLowerCase().includes('big data'))).map(post => post.slug);
+const allSlugs = blogsData.map((post) => post.slug);
 
 export async function generateStaticParams() {
   return allSlugs.map(slug => ({ slug }));

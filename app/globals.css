@@ -2702,3 +2702,42 @@ h1, h2, h3, h4, h5, h6 {
     animation: none;
   }
 }
+
+/* Dark Mode Hero Video & Overlay */
+#hero::before {
+  background: linear-gradient(180deg, rgba(8, 11, 20, 0.68) 0%, rgba(8, 11, 20, 0.82) 100%) !important;
+  z-index: 1;
+}
+
+#background-video {
+  opacity: 0.38 !important;
+}
+
+/* Make Dark Mode Hero Video Clearly Visible */
+#hero::before {
+  background: rgba(8, 11, 20, 0.45) !important;
+}
+
+#background-video {
+  opacity: 0.75 !important;
+}
+
+/* Light Mode Hero Frosted White Veil for Crisp Text Legibility */
+[data-theme="light"] #hero::before {
+  display: block !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  z-index: 1;
+}
+
+/* Normalize Client Logo Backgrounds */
+.logo-tile-dark img {
+  mix-blend-mode: multiply;
+}
+
+/* Center Hero Content (Override Legacy Left-Rail Padding) */
+@media (min-width: 992px) {
+  #hero {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}

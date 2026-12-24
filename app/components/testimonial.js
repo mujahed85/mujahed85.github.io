@@ -64,6 +64,74 @@ const testimonials = [
     quote:
       "The training program provided exceptional insights into database management and cloud infrastructure. Highly recommended for professionals looking to upgrade their skills.",
   },
+  {
+    name: "Aibor Nongkynrih",
+    role: "FrontEnd Developer at SonicBolt",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    quote:
+      "The training helped me strengthen my frontend development skills and understand how modern web applications are built. Working with React, Node.js, Express, and Docker gave me a better understanding of application development and deployment.",
+  },
+  {
+    name: "Aleazer Sunn",
+    role: "BackEnd Developer at SonicBolt",
+    image: "assets/img/user/sonicbolt/aleazer.png",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/aleazer-sunn-397a90149/",
+    quote:
+      "Learning backend technologies helped me understand how APIs, databases, and server-side applications work together. Working with Django, FastAPI, Express, PostgreSQL, and Redis has expanded my technical knowledge and development capabilities.",
+  },
+  {
+    name: "Pynbiangborlang Rapthap",
+    role: "FrontEnd Developer at SonicBolt",
+    image: "assets/img/user/sonicbolt/pynbiangborlang.png",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/pynbiangborlang/",
+    quote:
+      "The practical approach to web development helped me improve my understanding of modern frontend technologies. Working with React, Node.js, Express, MongoDB, and PostgreSQL helped me explore full-stack application development.",
+  },
+  {
+    name: "Mark Thabah",
+    role: "BackEnd Developer at SonicBolt",
+    image: "assets/img/user/sonicbolt/mark.png",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/mark-gilbert-thabah-5a40301a5/",
+    quote:
+      "The training provided valuable exposure to backend development and database management. Exploring Django, PHP, Express, MySQL, and PostgreSQL helped me understand different approaches to building and managing web applications.",
+  },
+  {
+    name: "Pritam Thapa",
+    role: "FrontEnd Developer at SonicBolt",
+    image: "assets/img/user/sonicbolt/pritam.png",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/pritam-thapa-20731614b/",
+    quote:
+      "Exploring modern frontend technologies has been an exciting learning experience. Working with React, Three.js, and React Three Fiber helped me understand interactive 3D web experiences and develop creative approaches to frontend development.",
+  },
+  {
+    name: "Gideon Kharsynteng",
+    role: "FrontEnd Developer at SonicBolt",
+    image: "assets/img/user/sonicbolt/gideon.png",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/gideon-d-kharsynteng-3a8ba3212/",
+    quote:
+      "Working with modern web technologies and development tools helped me expand my technical capabilities. Learning React, Three.js, Node.js, MongoDB, Webpack, and DevOps practices gave me a broader understanding of application development and deployment workflows.",
+  },
+  {
+    name: "Ibashisha Marbaniang",
+    role: "BackEnd Developer at SonicBolt",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/ibashisha-a-marbaniang-a85312173/",
+    quote:
+      "The practical learning experience helped me explore backend development, IoT communication, and application deployment. Working with Python, Django, Node.js, Docker, MQTT, and PostgreSQL helped me understand how different technologies connect to build real-world solutions.",
+  },
+  {
+    name: "Langhu Hringam",
+    role: "FrontEnd Developer at SonicBolt",
+    companyLogo: "assets/img/client-logo/sonicbolt.png",
+    linkedin: "https://www.linkedin.com/in/langhu-hringam-2a7191357/",
+    quote:
+      "Learning React.js and JavaScript helped me strengthen my frontend development foundation. Understanding component-based development and interactive web interfaces has helped me build confidence in creating modern web applications.",
+  },
 ];
 
 export default function Testimonial() {
@@ -119,20 +187,51 @@ export default function Testimonial() {
                 </p>
 
                 <div className="mt-auto d-flex align-items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="rounded-circle"
-                    style={{
-                      width: 48,
-                      height: 48,
-                      objectFit: "cover",
-                      background: "rgba(67,133,255,0.15)",
-                    }}
-                  />
-                  <div>
-                    <div className="fw-bold" style={{ color: "#F5F7FC", fontSize: "0.94rem" }}>
-                      {t.name}
+                  {t.image ? (
+                    <img
+                      src={t.image}
+                      alt={t.name}
+                      className="rounded-circle"
+                      style={{
+                        width: 48,
+                        height: 48,
+                        objectFit: "cover",
+                        background: "rgba(67,133,255,0.15)",
+                      }}
+                    />
+                  ) : (
+                    <span
+                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold"
+                      style={{
+                        width: 48,
+                        height: 48,
+                        background: "linear-gradient(135deg, #4385FF 0%, #8865FF 100%)",
+                        color: "#ffffff",
+                        fontSize: "0.95rem",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {t.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")
+                        .slice(0, 2)}
+                    </span>
+                  )}
+                  <div style={{ minWidth: 0 }}>
+                    <div className="fw-bold d-flex align-items-center gap-2" style={{ color: "#F5F7FC", fontSize: "0.94rem" }}>
+                      <span>{t.name}</span>
+                      {t.linkedin && (
+                        <a
+                          href={t.linkedin}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${t.name} LinkedIn`}
+                          style={{ color: "#4385FF", fontSize: "0.85rem" }}
+                        >
+                          <i className="bx bxl-linkedin" />
+                        </a>
+                      )}
                     </div>
                     <div style={{ color: "#A7B1C5", fontSize: "0.8rem" }}>
                       {t.role}

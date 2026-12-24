@@ -14,9 +14,15 @@ export default function InsightsCategoryView({
   posts,
 }) {
   const [page, setPage] = useState(1);
-  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+  const [query, setQuery] = useState("");
+  const filteredPosts = posts.filter(
+    (p) =>
+      p.title.toLowerCase().includes(query.toLowerCase()) ||
+      (p.description && p.description.toLowerCase().includes(query.toLowerCase()))
+  );
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
   const start = (page - 1) * POSTS_PER_PAGE;
-  const visiblePosts = posts.slice(start, start + POSTS_PER_PAGE);
+  const visiblePosts = filteredPosts.slice(start, start + POSTS_PER_PAGE);
 
   return (
     <>
@@ -61,6 +67,20 @@ export default function InsightsCategoryView({
                   {tab.label}
                 </Link>
               ))}
+            </div>
+
+            {/* Search Input */}
+            <div className="mt-4 mx-auto" style={{ maxWidth: 420 }}>
+              <input
+                type="search"
+                className="form-control bg-dark text-white border-secondary rounded-pill px-4 py-2"
+                placeholder="Search articles (e.g., Databricks, RAG, Kubernetes)..."
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPage(1);
+                }}
+              />
             </div>
           </div>
 

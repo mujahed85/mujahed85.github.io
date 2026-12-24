@@ -350,7 +350,18 @@ export default function Services() {
                 <div style={{ fontSize: "0.86rem" }}>
                   <strong>Summary:</strong> {domain} • {complexity} • {audience} • {delivery}
                 </div>
-                <a href="#contact" className="btn-accent-gradient py-2 px-3" style={{ fontSize: "0.84rem" }}>
+                <a
+                  href="#contact"
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("trainingEnquiry", {
+                        detail: { domain, complexity, audience, delivery },
+                      })
+                    );
+                  }}
+                  className="btn-accent-gradient py-2 px-3"
+                  style={{ fontSize: "0.84rem" }}
+                >
                   Proceed to Enquiry <i className="bi bi-arrow-right" />
                 </a>
               </div>

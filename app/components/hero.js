@@ -52,6 +52,32 @@ export default function Hero() {
           <source src="assets/img/medi/C0003_NoAudio.mp4" type="video/mp4" />
         </video>
 
+        {/* Live Motion-Graphic Network Overlay */}
+        <svg
+          viewBox="0 0 1200 600"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            zIndex: 1,
+            pointerEvents: "none",
+            opacity: 0.45,
+          }}
+        >
+          <circle cx="200" cy="140" r="110" fill="none" stroke="rgba(67,133,255,0.28)" strokeWidth="1.2" strokeDasharray="6 6">
+            <animateTransform attributeName="transform" type="rotate" from="0 200 140" to="360 200 140" dur="28s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="1020" cy="440" r="130" fill="none" stroke="rgba(136,101,255,0.28)" strokeWidth="1.2" strokeDasharray="8 6">
+            <animateTransform attributeName="transform" type="rotate" from="360 1020 440" to="0 1020 440" dur="34s" repeatCount="indefinite" />
+          </circle>
+          <path d="M 120 480 Q 600 120 1080 180" fill="none" stroke="rgba(54,214,232,0.35)" strokeWidth="1.5" strokeDasharray="8 8">
+            <animate attributeName="stroke-dashoffset" from="32" to="0" dur="3s" repeatCount="indefinite" />
+          </path>
+        </svg>
+
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div className="row align-items-center justify-content-center">
             <div className="col-lg-10 text-center">
@@ -104,6 +130,14 @@ export default function Hero() {
               <div className="d-flex flex-wrap justify-content-center gap-3">
                 <a href="#contact" className="btn-accent-gradient">
                   Discuss Corporate Training <i className="bi bi-arrow-right" />
+                </a>
+                <a
+                  href="/trainer-profile.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline-dark-ui"
+                >
+                  <i className="bi bi-file-earmark-person" /> Trainer Profile
                 </a>
                 <a href="#expertise" className="btn-outline-dark-ui">
                   Explore My Expertise
