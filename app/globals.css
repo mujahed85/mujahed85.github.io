@@ -2785,3 +2785,31 @@ h1, h2, h3, h4, h5, h6 {
     transition: none !important;
   }
 }
+
+/* Larger, Clearly Visible Company Logos */
+.logo-tile-dark {
+  height: 96px !important;
+  min-width: 160px !important;
+  padding: 14px 18px !important;
+}
+
+.logo-tile-dark img {
+  max-height: 64px !important;
+}
+
+/* Uniformly Big & Clearly Visible Company Logos */
+.logo-tile-dark img {
+  width: 120px !important;
+  height: 64px !important;
+  max-height: 64px !important;
+  object-fit: contain !important;
+}
+
+/* Cursor-Hover Expand & Reveal Transition */
+.enterprise-nav-link {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, padding 0.22s ease !important;
+}
+
+.enterprise-nav-link:hover {
+  transform: translateY(-2px);
+}

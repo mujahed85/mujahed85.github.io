@@ -24,8 +24,11 @@ const corporateLogos = [
 ];
 
 const retailLogos = [
+  "starAgile.png", "big-class-logo.png", "sunBeam.png", "Apg.jpg",
+  "DurgaSoft.png", "sdbi.jpeg", "BATU_logo.png", "KCT-Coimbatore-logo.jpeg",
+  "SVR-logo.jpeg", "sakalmedia.jpeg", "bharati-vidyapeeth-deemed-university-pune.png", "cmr.jpeg",
+  "KJCOE.jpeg", "ria-logo1.png", "DOEACC_Logo.jpg", "edureka.png",
   "GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png",
-  "Reventure.png", "VTEST-LOGO-PNG.png",
 ];
 
 function AnimatedCounter({ target, suffix = "+" }) {
@@ -224,8 +227,8 @@ export default function Resume() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))",
-              gap: "14px",
+              gridTemplateColumns: "repeat(auto-fill, minmax(165px, 1fr))",
+              gap: "16px",
             }}
           >
             {activeLogos.map((file, i) => (
