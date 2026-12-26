@@ -1,23 +1,18 @@
-import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
-import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+"use client";
 
-// Swiper imports
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 export default function Gallery() {
   const [index, setIndex] = useState(-1);
+  const [isClosing, setIsClosing] = useState(false);
+  const [flipTransform, setFlipTransform] = useState("");
+  const [headingInView, setHeadingInView] = useState(false);
+  const headingRef = useRef(null);
+  const thumbRefs = useRef([]);
+  const touchStartX = useRef(null);
+  const savedScrollY = useRef(0);
 
-  const photos = [
+  const rawPhotos = [
     {
       src: "assets/img/gallary/training-session-1.jpg",
       width: 800,
@@ -29,12 +24,6 @@ export default function Gallery() {
       width: 800,
       height: 600,
       alt: "Corporate Training Session - Workshop",
-    },
-    {
-      src: "assets/img/Mujahed/SelectedImages/Gallery/Hindalco Aditya birla Nirmaan Project Application Modernization.jpeg",
-      width: 800,
-      height: 600,
-      alt: "Hindalco Aditya Birla Nirmaan Project - Application Modernization",
     },
     {
       src: "assets/img/gallary/adityaBirla.jpeg",
@@ -236,6 +225,38 @@ export default function Gallery() {
     },
   ];
 
+  // Reorder specific photos: 14th->4th, 19th->6th, 20th->7th, 18th->8th, 23rd->9th (1-based)
+  const promotedMap = new Map([
+    [3, rawPhotos[13]],
+    [5, rawPhotos[18]],
+    [6, rawPhotos[19]],
+    [7, rawPhotos[17]],
+    [8, rawPhotos[22]],
+  ]);
+  const promotedIndices = new Set([13, 18, 19, 17, 22]);
+  const remaining = rawPhotos.filter((_, idx) => !promotedIndices.has(idx));
+  const photos = [];
+  let remIdx = 0;
+  for (let pos = 0; pos < rawPhotos.length; pos++) {
+    if (promotedMap.has(pos)) {
+      photos.push(promotedMap.get(pos));
+    } else {
+      photos.push(remaining[remIdx++]);
+    }
+  }
+
+  // Swap requested positions (1-based: 26th<->5th, 16th<->12th, 20th<->14th) without shifting others
+  const swapPairs = [
+    [25, 4],
+    [15, 11],
+    [19, 13],
+  ];
+  for (const [a, b] of swapPairs) {
+    if (photos[a] && photos[b]) {
+      [photos[a], photos[b]] = [photos[b], photos[a]];
+    }
+  }
+
   const slides = photos.map((photo) => ({
     src: photo.src,
     alt: photo.alt,
@@ -243,97 +264,249 @@ export default function Gallery() {
     height: photo.height,
   }));
 
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setHeadingInView(true);
+    } else if (headingRef.current) {
+      const hObs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            setHeadingInView(true);
+            hObs.disconnect();
+          }
+        },
+        { threshold: 0.2, rootMargin: "0px 0px -100px 0px" }
+      );
+      hObs.observe(headingRef.current);
+    }
+
+    const slots = thumbRefs.current.filter(Boolean);
+    if (reduced) {
+      slots.forEach((s) => s.classList.add("gal-in-view"));
+      return;
+    }
+
+    const cardObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("gal-in-view");
+            cardObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -100px 0px" }
+    );
+    slots.forEach((s) => cardObs.observe(s));
+
+    return () => cardObs.disconnect();
+  }, []);
+
+  const computeFlipFromThumb = useCallback((idx) => {
+    const thumb = thumbRefs.current[idx];
+    if (!thumb) return "";
+    const rect = thumb.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const dx = rect.left + rect.width / 2 - vw / 2;
+    const dy = rect.top + rect.height / 2 - vh / 2;
+    const scale = Math.max(0.2, Math.min(rect.width / Math.min(vw * 0.86, 980), 0.75));
+    return `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+  }, []);
+
+  const openLightbox = (i) => {
+    savedScrollY.current = window.scrollY;
+    document.body.style.overflow = "hidden";
+    setIsClosing(false);
+    const startTransform = computeFlipFromThumb(i);
+    setFlipTransform(startTransform);
+    setIndex(i);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setFlipTransform("translate3d(0, 0, 0) scale(1)");
+      });
+    });
+  };
+
+  const closeLightbox = useCallback(() => {
+    if (index < 0) return;
+    setIsClosing(true);
+    setFlipTransform(computeFlipFromThumb(index));
+    setTimeout(() => {
+      setIndex(-1);
+      setIsClosing(false);
+      document.body.style.overflow = "";
+      window.scrollTo(0, savedScrollY.current);
+    }, 440);
+  }, [index, computeFlipFromThumb]);
+
+  const showPrev = useCallback(() => {
+    setIndex((prev) => (prev <= 0 ? photos.length - 1 : prev - 1));
+  }, [photos.length]);
+
+  const showNext = useCallback(() => {
+    setIndex((prev) => (prev >= photos.length - 1 ? 0 : prev + 1));
+  }, [photos.length]);
+
+  useEffect(() => {
+    if (index < 0) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showPrev();
+      else if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index, closeLightbox, showPrev, showNext]);
+
   return (
     <>
       <section id="gallery" className="hero__section">
-        <div className="container" data-aos="fade-up">
-          <div className="section-title">
-            <h2>Photo Gallery</h2>
+        <div className="container">
+          <div
+            ref={headingRef}
+            className={`section-title gal-heading-group${headingInView ? " gal-in-view" : ""}`}
+          >
+            <h2>
+              <span className="gal-heading-mask">
+                <span className="gal-heading-text">Photo Gallery</span>
+              </span>
+            </h2>
           </div>
 
-          <div className="hero-slider">
-            <Swiper
-              modules={[Navigation, Pagination, Autoplay]}
-              spaceBetween={30}
-              slidesPerView={1}
-              navigation
-              pagination={{ clickable: true }}
-              autoplay={{ delay: 3000, disableOnInteraction: false }}
-              loop={true}
-              speed={300}
-              autoHeight={true}
-              className="mySwiper"
-            >
-              {photos.map((photo, i) => (
-                <SwiperSlide key={i}>
-                  <button
-                    className="gallery-item-link"
-                    onClick={() => setIndex(i)}
+          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            {photos.map((photo, i) => (
+              <div
+                key={i}
+                ref={(el) => {
+                  thumbRefs.current[i] = el;
+                }}
+                className="col gal-card-slot"
+                style={{ transitionDelay: `${(i % 4) * 90}ms` }}
+              >
+                <button
+                  type="button"
+                  className="gallery-item-link gallery-card-motion gal-card card border-0 p-0 w-100"
+                  onClick={() => openLightbox(i)}
+                  aria-label={`Open ${photo.alt}`}
+                  style={{
+                    cursor: "pointer",
+                    background: "#0f172a",
+                    borderRadius: "14px",
+                    overflow: "hidden",
+                    aspectRatio: "4 / 3",
+                    position: "relative",
+                  }}
+                >
+                  <div
+                    className="gallery-card-bg"
                     style={{
-                      cursor: "pointer",
-                      padding: 0,
-                      border: "none",
-                      background: "none",
-                      display: "block",
-                      width: "100%",
+                      backgroundImage: `url("${photo.src}")`,
                     }}
-                  >
-                    <div
+                  />
+                  <div className="gal-img-mask" style={{ transitionDelay: `${(i % 3) * 100 + 80}ms` }}>
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="gallery-card-img gal-card-img"
                       style={{
                         position: "relative",
                         width: "100%",
-                        height: "500px",
-                        overflow: "hidden",
-                        backgroundColor: "#1a1a1a",
-                        borderRadius: "12px",
-                        boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
+                        height: "100%",
+                        objectFit: "contain",
+                        display: "block",
+                        zIndex: 2,
                       }}
-                    >
-                      {/* Blurred Background to fill "black space" */}
-                      <div
-                        style={{
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          width: "100%",
-                          height: "100%",
-                          backgroundImage: `url(${photo.src})`,
-                          backgroundSize: "cover",
-                          backgroundPosition: "center",
-                          filter: "blur(20px) brightness(0.5)",
-                          transform: "scale(1.1)",
-                          zIndex: 1,
-                        }}
-                      />
-                      {/* Sharp foreground image */}
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        style={{
-                          position: "relative",
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "contain",
-                          display: "block",
-                          zIndex: 2,
-                        }}
-                      />
-                    </div>
-                  </button>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+                    />
+                  </div>
+                  <span className="gal-expand-icon" aria-hidden="true">
+                    <i className="bi bi-arrows-angle-expand" />
+                  </span>
+                  <div className="gallery-card-caption">
+                    <span>{photo.alt}</span>
+                  </div>
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <Lightbox
-        slides={slides}
-        open={index >= 0}
-        index={index}
-        close={() => setIndex(-1)}
-        plugins={[Fullscreen, Slideshow, Thumbnails, Zoom]}
-      />
+      {index >= 0 && (
+        <div
+          className={`gal-lightbox-backdrop${isClosing ? " is-closing" : " is-open"}`}
+          onClick={closeLightbox}
+          onTouchStart={(e) => {
+            touchStartX.current = e.changedTouches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const diff = e.changedTouches[0].clientX - touchStartX.current;
+            if (Math.abs(diff) > 45) {
+              if (diff > 0) showPrev();
+              else showNext();
+            }
+            touchStartX.current = null;
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={photos[index].alt}
+        >
+          <button
+            type="button"
+            className="gal-lb-close"
+            onClick={closeLightbox}
+            aria-label="Close gallery"
+          >
+            <i className="bi bi-x-lg" />
+          </button>
+
+          <button
+            type="button"
+            className="gal-lb-nav gal-lb-prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              showPrev();
+            }}
+            aria-label="Previous photo"
+          >
+            <i className="bi bi-chevron-left" />
+          </button>
+
+          <div
+            className="gal-lightbox-stage"
+            onClick={(e) => e.stopPropagation()}
+            style={{ transform: flipTransform }}
+          >
+            <img
+              key={photos[index].src}
+              src={photos[index].src}
+              alt={photos[index].alt}
+              className="gal-lightbox-img"
+            />
+            <div className="gal-lightbox-caption">
+              <span>{photos[index].alt}</span>
+              <span className="gal-lightbox-counter">
+                {index + 1} / {photos.length}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="gal-lb-nav gal-lb-next"
+            onClick={(e) => {
+              e.stopPropagation();
+              showNext();
+            }}
+            aria-label="Next photo"
+          >
+            <i className="bi bi-chevron-right" />
+          </button>
+        </div>
+      )}
     </>
   );
 }

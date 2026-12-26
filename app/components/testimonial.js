@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Scrollbar } from "swiper/modules";
+import { Navigation, Pagination, Scrollbar, Autoplay, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -134,25 +135,126 @@ const testimonials = [
   },
 ];
 
+function mixTestimonials(list) {
+  const groups = new Map();
+  list.forEach((item) => {
+    const key = item.companyLogo || item.role || item.name;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  });
+
+  const result = [];
+  let lastKey = null;
+
+  while (result.length < list.length) {
+    let bestKey = null;
+    let maxLen = 0;
+
+    for (const [key, items] of groups.entries()) {
+      if (items.length > 0 && key !== lastKey && items.length > maxLen) {
+        maxLen = items.length;
+        bestKey = key;
+      }
+    }
+
+    if (!bestKey) {
+      for (const [key, items] of groups.entries()) {
+        if (items.length > 0) {
+          bestKey = key;
+          break;
+        }
+      }
+    }
+
+    result.push(groups.get(bestKey).shift());
+    lastKey = bestKey;
+  }
+
+  return result;
+}
+
+const clearPhotos = testimonials.filter(
+  (t) => Boolean(t.image) && !t.image.includes("sonicbolt/")
+);
+const otherTestimonials = testimonials.filter(
+  (t) => !t.image || t.image.includes("sonicbolt/")
+);
+const mixedTestimonials = [
+  ...mixTestimonials(clearPhotos),
+  ...mixTestimonials(otherTestimonials),
+];
+
 export default function Testimonial() {
+  const sectionRef = useRef(null);
+  const swiperRef = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setInView(true);
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setInView(true);
+          swiperRef.current?.autoplay?.start();
+        } else {
+          swiperRef.current?.autoplay?.stop();
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -100px 0px" }
+    );
+
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="testimonials" className="dark-section-alt">
-      <div className="container" data-aos="fade-up">
-        <div className="text-center mx-auto mb-5" style={{ maxWidth: 740 }}>
-          <div className="eyebrow-pill mb-3">Testimonials</div>
-          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
-            Trusted by Engineers &amp; Enterprise Teams
+    <section
+      id="testimonials"
+      ref={sectionRef}
+      className={`dark-section-alt${inView ? " tst-in-view" : ""}`}
+    >
+      <div className="container">
+        <div className="text-center mx-auto mb-5 tst-header-group" style={{ maxWidth: 740 }}>
+          <div className="eyebrow-pill mb-3 tst-eyebrow">Testimonials</div>
+          <h2 className="fw-bold mb-3 tst-heading" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            <span className="tst-line-mask">
+              <span className="tst-line tst-line-1">Trusted by Engineers &amp;</span>
+            </span>{" "}
+            <span className="tst-line-mask">
+              <span className="tst-line tst-line-2">Enterprise Teams</span>
+            </span>
           </h2>
-          <p style={{ color: "#A7B1C5" }}>
+          <p className="tst-desc" style={{ color: "#A7B1C5" }}>
             Feedback from professionals applying architecture, DevOps, and GenAI
             skills in global enterprise environments.
           </p>
         </div>
 
         <Swiper
-          modules={[Navigation, Pagination, Scrollbar]}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          modules={[Navigation, Pagination, Scrollbar, Autoplay, Keyboard]}
           spaceBetween={24}
           slidesPerView={1}
+          speed={550}
+          loop={true}
+          keyboard={{ enabled: true }}
+          autoplay={{
+            delay: 4800,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
           navigation
           scrollbar={{ draggable: true }}
           breakpoints={{
@@ -160,54 +262,38 @@ export default function Testimonial() {
             1100: { slidesPerView: 3 },
           }}
           pagination={{ clickable: true }}
-          className="pb-5"
+          className="pb-5 tst-swiper"
         >
-          {testimonials.map((t, idx) => (
+          {mixedTestimonials.map((t, idx) => (
             <SwiperSlide key={idx} className="h-auto">
-              <div className="dark-card p-4 h-100 d-flex flex-column">
-                <div className="d-flex justify-content-between align-items-start mb-3">
-                  <i
-                    className="bi bi-quote fs-2"
-                    style={{ color: "#4385FF", opacity: 0.7 }}
-                  />
-                  <div className="bg-white rounded-2 px-2 py-1">
-                    <img
-                      src={t.companyLogo}
-                      alt={t.role}
-                      style={{ height: 24, width: "auto", objectFit: "contain" }}
-                    />
-                  </div>
-                </div>
-
-                <p
-                  className="mb-4"
-                  style={{ color: "#F5F7FC", fontSize: "0.94rem", lineHeight: 1.7 }}
-                >
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-
-                <div className="mt-auto d-flex align-items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+              <div
+                className="dark-card p-4 h-100 d-flex flex-column tst-card"
+                style={{ transitionDelay: inView ? `${Math.min(idx, 3) * 100}ms` : "0ms" }}
+              >
+                <div className="d-flex flex-column align-items-center text-center mb-3 pb-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                   {t.image ? (
                     <img
                       src={t.image}
                       alt={t.name}
-                      className="rounded-circle"
+                      className="rounded-circle mb-3 tst-avatar"
                       style={{
-                        width: 48,
-                        height: 48,
+                        width: t.image.includes("sonicbolt/") ? 84 : 124,
+                        height: t.image.includes("sonicbolt/") ? 84 : 124,
                         objectFit: "cover",
+                        objectPosition: "top",
                         background: "rgba(67,133,255,0.15)",
+                        border: "2px solid rgba(67,133,255,0.45)",
                       }}
                     />
                   ) : (
                     <span
-                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold"
+                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3 tst-avatar"
                       style={{
-                        width: 48,
-                        height: 48,
+                        width: 124,
+                        height: 124,
                         background: "linear-gradient(135deg, #4385FF 0%, #8865FF 100%)",
                         color: "#ffffff",
-                        fontSize: "0.95rem",
+                        fontSize: "1.75rem",
                         flexShrink: 0,
                       }}
                     >
@@ -218,26 +304,48 @@ export default function Testimonial() {
                         .slice(0, 2)}
                     </span>
                   )}
-                  <div style={{ minWidth: 0 }}>
-                    <div className="fw-bold d-flex align-items-center gap-2" style={{ color: "#F5F7FC", fontSize: "0.94rem" }}>
-                      <span>{t.name}</span>
-                      {t.linkedin && (
-                        <a
-                          href={t.linkedin}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${t.name} LinkedIn`}
-                          style={{ color: "#4385FF", fontSize: "0.85rem" }}
-                        >
-                          <i className="bx bxl-linkedin" />
-                        </a>
-                      )}
-                    </div>
-                    <div style={{ color: "#A7B1C5", fontSize: "0.8rem" }}>
-                      {t.role}
-                    </div>
+
+                  <div className="fw-bold d-flex align-items-center justify-content-center gap-2" style={{ color: "#F5F7FC", fontSize: "1.05rem" }}>
+                    <span>{t.name}</span>
+                    {t.linkedin && (
+                      <a
+                        href={t.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${t.name} LinkedIn`}
+                        style={{ color: "#4385FF", fontSize: "0.95rem" }}
+                      >
+                        <i className="bx bxl-linkedin" />
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="mb-2" style={{ color: "#A7B1C5", fontSize: "0.84rem" }}>
+                    {t.role}
+                  </div>
+
+                  <div
+                    className="bg-white rounded-3 px-3 py-2 mt-2 d-inline-flex align-items-center justify-content-center tst-logo-badge"
+                    style={{
+                      border: "1px solid rgba(5, 99, 187, 0.16)",
+                      boxShadow: "0 2px 8px rgba(15, 23, 42, 0.06)",
+                      minHeight: 52,
+                    }}
+                  >
+                    <img
+                      src={t.companyLogo}
+                      alt={t.role}
+                      style={{ height: 42, maxWidth: 160, width: "auto", objectFit: "contain" }}
+                    />
                   </div>
                 </div>
+
+                <p
+                  className="mb-0 text-center tst-quote"
+                  style={{ color: "#F5F7FC", fontSize: "0.94rem", lineHeight: 1.7 }}
+                >
+                  &ldquo;{t.quote}&rdquo;
+                </p>
               </div>
             </SwiperSlide>
           ))}
