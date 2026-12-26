@@ -1,5 +1,4 @@
 // app/layout.js (or .tsx)
-import { Inter, Manrope, Open_Sans, Raleway, Poppins } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 
@@ -18,40 +17,7 @@ import "../public/assets/gallery-assets/css/slicknav.min.css";
 import "../public/assets/gallery-assets/css/fresco.css";
 import "../public/assets/gallery-assets/css/slick.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-  variable: "--font-open-sans",
-  display: "swap",
-});
-
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-raleway",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
+// Google Fonts loaded via stylesheet in <head> to avoid next/font/google CI loader bug
 
 export const metadata = {
   metadataBase: new URL("https://mujahed85.github.io"),
@@ -86,10 +52,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${manrope.variable} ${openSans.variable} ${raleway.variable} ${poppins.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap"
+        />
+      </head>
       <body>
         <link rel="stylesheet" href="/assets/gallery-assets/css/style.css" />
 
