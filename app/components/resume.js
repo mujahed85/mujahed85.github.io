@@ -13,7 +13,7 @@ const industrialLogos = [
 const corporateLogos = [
   "IBM.png", "Capgemini.png", "Cognizant.png", "Nokia-Logo.wine.png",
   "vodafone.jpg", "Vodafone_Logo.png", "Telstra_logo.webp", "shell.png",
-  "Techm.png", "aditya-birla.png", "tataPower.jpg", "ITC.png",
+  "aditya-birla.png", "tataPower.jpg", "ITC.png",
   "ltiM.png", "ZenSar.jpg", "EdgeVerve_Infosys_Logo.jpg", "Fujitsu-Logo.svg.png",
   "nse.png", "ujjivan.png", "bank-of-tanzania-white.png", "PDO.png",
   "EXL.png", "johnDeere.avif", "Oxy.png", "Incedo.png",
@@ -29,6 +29,13 @@ const retailLogos = [
   "SVR-logo.jpeg", "sakalmedia.jpeg", "bharati-vidyapeeth-deemed-university-pune.png", "cmr.jpeg",
   "KJCOE.jpeg", "ria-logo1.png", "DOEACC_Logo.jpg", "edureka.png",
   "GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png",
+];
+
+const otherLogos = [
+  "nihilent.png",
+  "techmahindra.png",
+  "npci.png",
+  "bos-member.jpg",
 ];
 
 function AnimatedCounter({ target, suffix = "+", onComplete }) {
@@ -124,6 +131,8 @@ export default function Resume() {
       ? industrialLogos
       : logoTab === "retail"
       ? retailLogos
+      : logoTab === "others"
+      ? otherLogos
       : corporateLogos;
 
   return (
@@ -322,6 +331,7 @@ export default function Resume() {
                 { id: "corporate", label: "Corporate Training" },
                 { id: "industrial", label: "Industrial Experience" },
                 { id: "retail", label: "Retail Training" },
+                { id: "others", label: "Others" },
               ].map((tab) => (
                 <button
                   key={tab.id}
