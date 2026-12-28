@@ -194,123 +194,41 @@ export default function Resume() {
           ))}
         </div>
 
-        {/* Career & Credential Highlights */}
+        {/* Certifications Full-Width 3D Row Grid */}
         <div
           ref={highlightsRef}
-          className={`row g-4 mb-5 exp-highlights-group${highlightsInView ? " exp-in-view" : ""}`}
+          className={`mb-5 exp-highlights-group${highlightsInView ? " exp-in-view" : ""}`}
         >
-          <div className="col-lg-6">
-            <div
-              className="dark-card p-4 h-100"
-              onClick={(e) => {
-                const el = e.currentTarget;
-                const isBig = el.dataset.big === "1";
-                el.dataset.big = isBig ? "0" : "1";
-                el.style.transform = isBig ? "" : "scale(1.04)";
-                el.style.zIndex = isBig ? "" : "10";
-                el.style.boxShadow = isBig ? "" : "0 24px 60px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.45)";
-              }}
-              style={{
-                cursor: "pointer",
-                position: "relative",
-                transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
-              }}
-            >
-              <h4 className="fw-bold mb-3">
-                <i className="bi bi-briefcase me-2 exp-icon-pop" style={{ color: "#4385FF" }} />
-                Architecture &amp; Training Leadership
-              </h4>
-              <ul className="list-unstyled mb-0" style={{ color: "#A7B1C5", fontSize: "0.92rem" }}>
-                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "70ms" }}>
-                  <strong className="text-white d-block">Enterprise Data &amp; AI Architect</strong>
-                  Designing multi-cloud AI/ML, Generative AI, Big Data (PySpark, Databricks,
-                  Delta Lake), and DevOps/CloudOps/SysOps platforms.
-                </li>
-                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "150ms" }}>
-                  <strong className="text-white d-block">Corporate Lateral Technology Trainer</strong>
-                  Delivering virtual interactive, onsite, and on-demand enterprise
-                  programs with real-time case studies and hands-on labs.
-                </li>
-                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "230ms" }}>
-                  <strong className="text-white d-block">Academic &amp; Educational Leadership</strong>
-                  Member of the Educational Department at MIT Chhatrapati
-                  Sambhajinagar, mentoring and teaching 1,000+ students and
-                  working professionals.
-                </li>
-                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "310ms" }}>
-                  <strong className="text-white d-block">Global Training &amp; International Projects</strong>
-                  Delivered corporate technology training across multiple
-                  countries and contributed to international enterprise projects.
-                </li>
-                <li className="mb-0 exp-stagger-item" style={{ transitionDelay: "390ms" }}>
-                  <strong className="text-white d-block">Community Achievements</strong>
-                  Recognized AI &amp; Cloud contributor on StackOverflow and
-                  Microsoft Learn (232+ Badges, 39+ Trophies, Level 13th+).
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="col-lg-6">
-            <div
-              className="dark-card p-4 h-100"
-              onClick={(e) => {
-                const el = e.currentTarget;
-                const isBig = el.dataset.big === "1";
-                el.dataset.big = isBig ? "0" : "1";
-                el.style.transform = isBig ? "" : "scale(1.04)";
-                el.style.zIndex = isBig ? "" : "10";
-                el.style.boxShadow = isBig ? "" : "0 24px 60px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.45)";
-              }}
-              style={{
-                cursor: "pointer",
-                position: "relative",
-                transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
-              }}
-            >
-              <h4 className="fw-bold mb-3">
-                <i className="bi bi-patch-check me-2 exp-icon-pop" style={{ color: "#36D6E8" }} />
-                Certifications
-              </h4>
-              <ul className="list-unstyled mb-0" style={{ fontSize: "0.88rem", color: "#A7B1C5" }}>
-                {[
-                  { name: "Databricks Certified Data Engineer Professional", badge: "assets/img/certifications/databricks-de.png" },
-                  { name: "Certified Designing Microsoft Azure Infrastructure Solutions (AZ-305)", badge: "assets/img/certifications/azure-305.png" },
-                  { name: "Certified AWS Solution Architect (SA-C03)", badge: "assets/img/certifications/aws-sa-c03.png" },
-                  { name: "Certified GenAI From Databricks", badge: "assets/img/certifications/databricks-genai.png" },
-                  { name: "Certified GenAI (Generative Artificial Intelligence) from SAP — 96.70%", badge: "assets/img/certifications/sap-genai.png" },
-                  { name: "Certified Copilot in GitHub (GH-300)", badge: "assets/img/certifications/github-copilot.png" },
-                  { name: "Certified AWS Code Whisper (AWS Q Developer)", badge: "assets/img/certifications/aws-codewhisperer.png" },
-                  { name: "Certified Professional OCI Gen AI", badge: "assets/img/certifications/oci-genai.png" },
-                  { name: "Oracle Cloud Infrastructure Architect (OCI)", badge: "assets/img/certifications/oci-architect.png" },
-                  { name: "Certifications in Python (PCAP, PT101, PT102, PCPP, PCEP)", badge: "assets/img/certifications/python-cert.png" },
-                ].map((cert, idx) => (
-                  <li
-                    key={idx}
-                    className="mb-2 d-flex align-items-center justify-content-between gap-2 py-1 tech-pill-motion cert-row-hover exp-stagger-item"
-                    style={{
-                      borderBottom: "1px solid var(--border-dark)",
-                      transitionDelay: `${idx * 75}ms`,
-                    }}
-                  >
-                    <span>{cert.name}</span>
-                    <img
-                      src={cert.badge}
-                      alt={cert.name}
-                      className="exp-cert-badge"
-                      style={{
-                        width: 32,
-                        height: 32,
-                        objectFit: "contain",
-                        borderRadius: 6,
-                        flexShrink: 0,
-                        transitionDelay: `${idx * 75}ms`,
-                      }}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <h4 className="fw-bold mb-4 d-flex align-items-center gap-2">
+            <i className="bi bi-patch-check exp-icon-pop" style={{ color: "#36D6E8" }} />
+            Certifications
+          </h4>
+          <div className="row g-3">
+            {[
+              { name: "Databricks Certified Data Engineer Professional", badge: "assets/img/certifications/databricks-de.png" },
+              { name: "Certified Designing Microsoft Azure Infrastructure Solutions (AZ-305)", badge: "assets/img/certifications/azure-305.png" },
+              { name: "Certified AWS Solution Architect (SA-C03)", badge: "assets/img/certifications/aws-sa-c03.png" },
+              { name: "Certified GenAI From Databricks", badge: "assets/img/certifications/databricks-genai.png" },
+              { name: "Certified GenAI (Generative Artificial Intelligence) from SAP — 96.70%", badge: "assets/img/certifications/sap-genai.png" },
+              { name: "Certified Copilot in GitHub (GH-300)", badge: "assets/img/certifications/github-copilot.png" },
+              { name: "Certified AWS Code Whisper (AWS Q Developer)", badge: "assets/img/certifications/aws-codewhisperer.png" },
+              { name: "Certified Professional OCI Gen AI", badge: "assets/img/certifications/oci-genai.png" },
+              { name: "Oracle Cloud Infrastructure Architect (OCI)", badge: "assets/img/certifications/oci-architect.png" },
+              { name: "Certifications in Python (PCAP, PT101, PT102, PCPP, PCEP)", badge: "assets/img/certifications/python-cert.png" },
+            ].map((cert, idx) => (
+              <div key={idx} className="col-xl-3 col-lg-4 col-md-6">
+                <div className="dark-card cert-card-3d p-4 h-100 d-flex flex-column align-items-center text-center justify-content-center gap-3">
+                  <img
+                    src={cert.badge}
+                    alt={cert.name}
+                    style={{ width: 84, height: 84, objectFit: "contain", borderRadius: 12 }}
+                  />
+                  <div className="fw-semibold" style={{ fontSize: "0.92rem", lineHeight: 1.4 }}>
+                    {cert.name}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

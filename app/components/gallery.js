@@ -26,34 +26,28 @@ export default function Gallery() {
       alt: "Corporate Training Session - Workshop",
     },
     {
+      src: "assets/img/gallary/training-session-7.jpg",
+      width: 800,
+      height: 600,
+      alt: "Virtual Corporate Training Session",
+    },
+    {
+      src: "assets/img/Mujahed/SelectedImages/Gallery/IMG_20200309_164930.jpg",
+      width: 800,
+      height: 600,
+      alt: "Group Photo - Mujahed Hussaini",
+    },
+    {
+      src: "assets/img/gallary/meeting_online_1.png",
+      width: 800,
+      height: 600,
+      alt: "Virtual Meeting with Participants",
+    },
+    {
       src: "assets/img/gallary/adityaBirla.jpeg",
       width: 800,
       height: 600,
       alt: "adityaBirla",
-    },
-    {
-      src: "assets/img/gallary/WhatsApp Image 2025-10-15 at 12.28.31.jpeg",
-      width: 800,
-      height: 600,
-      alt: "Group Photo 1",
-    },
-    {
-      src: "assets/img/gallary/Incedo-Gurgoan-2025-08-12-15.51.jpeg",
-      width: 800,
-      height: 600,
-      alt: "Incedo Gurgaon Online Training",
-    },
-    {
-      src: "assets/img/Mujahed/SelectedImages/Gallery/FinishTraining.jpg",
-      width: 800,
-      height: 600,
-      alt: "Finish Training - Mujahed Hussaini",
-    },
-    {
-      src: "assets/img/Mujahed/SelectedImages/Gallery/HappyFaces.jpg",
-      width: 800,
-      height: 600,
-      alt: "Happy Faces - Mujahed Hussaini",
     },
     {
       src: "assets/img/Mujahed/SelectedImages/Gallery/IMG_20191108_173632.jpg",
@@ -62,16 +56,52 @@ export default function Gallery() {
       alt: "Event Image - Mujahed Hussaini",
     },
     {
+      src: "assets/img/Mujahed/SelectedImages/Gallery/HappyFaces.jpg",
+      width: 800,
+      height: 600,
+      alt: "Happy Faces - Mujahed Hussaini",
+    },
+    {
+      src: "assets/img/gallary/training-session-7.jpg",
+      width: 800,
+      height: 600,
+      alt: "Virtual Corporate Training Session",
+    },
+    {
+      src: "assets/img/gallary/TataPower2024-08-06-8.21AM.jpeg",
+      width: 800,
+      height: 600,
+      alt: "WhatsApp Shared Image - Aug 6, 2024",
+    },
+    {
+      src: "assets/img/Mujahed/SelectedImages/Gallery/FinishTraining.jpg",
+      width: 800,
+      height: 600,
+      alt: "Finish Training - Mujahed Hussaini",
+    },
+    {
+      src: "assets/img/gallary/Incedo-Gurgoan-2025-08-12-15.51.jpeg",
+      width: 800,
+      height: 600,
+      alt: "Incedo Gurgaon Online Training",
+    },
+    {
+      src: "assets/img/gallary/WhatsApp Image 2025-10-15 at 12.28.31.jpeg",
+      width: 800,
+      height: 600,
+      alt: "Group Photo 1",
+    },
+    {
       src: "assets/img/Mujahed/SelectedImages/Gallery/IMG_20200228_160535.jpg",
       width: 800,
       height: 600,
       alt: "Classroom Session",
     },
     {
-      src: "assets/img/Mujahed/SelectedImages/Gallery/IMG_20200309_164930.jpg",
+      src: "assets/img/gallary/training-session-8.jpg",
       width: 800,
       height: 600,
-      alt: "Group Photo - Mujahed Hussaini",
+      alt: "IBM Training",
     },
     {
       src: "assets/img/Mujahed/SelectedImages/Gallery/IMG_20200309_165021.jpg",
@@ -122,10 +152,10 @@ export default function Gallery() {
       alt: "Team and Student with Me",
     },
     {
-      src: "assets/img/gallary/TataPower2024-08-06-8.21AM.jpeg",
+      src: "assets/img/Mujahed/SelectedImages/Gallery/IMG_20200309_164930.jpg",
       width: 800,
       height: 600,
-      alt: "WhatsApp Shared Image - Aug 6, 2024",
+      alt: "Group Photo - Mujahed Hussaini",
     },
     {
       src: "assets/img/gallary/meeting_online_1.png",
@@ -236,20 +266,22 @@ export default function Gallery() {
   const promotedIndices = new Set([13, 18, 19, 17, 22]);
   const remaining = rawPhotos.filter((_, idx) => !promotedIndices.has(idx));
   const photos = [];
-  let remIdx = 0;
-  for (let pos = 0; pos < rawPhotos.length; pos++) {
+  for (let pos = 0, remIdx = 0; pos < rawPhotos.length; pos++) {
     if (promotedMap.has(pos)) {
       photos.push(promotedMap.get(pos));
     } else {
       photos.push(remaining[remIdx++]);
     }
   }
-
-  // Swap requested positions (1-based: 26th<->5th, 16th<->12th, 20th<->14th) without shifting others
   const swapPairs = [
-    [25, 4],
-    [15, 11],
-    [19, 13],
+    [3, 30],
+    [4, 24], [5, 25], [6, 26], [7, 27],
+    [8, 16], [9, 17], [10, 18], [11, 19],
+    [5, 18],
+    [6, 24],
+    [9, 17],
+    [12, 16],
+    [15, 23],
   ];
   for (const [a, b] of swapPairs) {
     if (photos[a] && photos[b]) {
@@ -421,11 +453,17 @@ export default function Gallery() {
                       }}
                     />
                   </div>
+                  <div className="gallery-caption-overlay" style={{ zIndex: 3 }}>
+                    {photo.alt}
+                  </div>
                   <span className="gal-expand-icon" aria-hidden="true">
                     <i className="bi bi-arrows-angle-expand" />
                   </span>
                   <div className="gallery-card-caption">
                     <span>{photo.alt}</span>
+                  </div>
+                  <div className="gallery-caption-overlay" style={{ zIndex: 3 }}>
+                    {photo.alt}
                   </div>
                 </button>
               </div>

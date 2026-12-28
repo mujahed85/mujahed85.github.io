@@ -133,6 +133,90 @@ const testimonials = [
     quote:
       "Learning React.js and JavaScript helped me strengthen my frontend development foundation. Understanding component-based development and interactive web interfaces has helped me build confidence in creating modern web applications.",
   },
+  {
+    name: "Aluru Mabushareef",
+    role: "Data Engineer at IBM",
+    companyLogo: "assets/img/client-logo/IBM.png",
+    quote:
+      "I've seen Mujahed work with #ApacheSpark, and it's inspiring—he makes complex data processing look effortless and powerful.",
+  },
+  {
+    name: "Mana Alshekaili",
+    role: "Systems Specialist at PDO",
+    companyLogo: "assets/img/client-logo/PDO.png",
+    quote:
+      "I had the privilege of attending a training led by Mujahed, and it was truly exceptional. His deep expertise and clear teaching style made complex topics like CNNs, Object Detection, and Transfer Learning easy to understand and apply.",
+  },
+  {
+    name: "Shifa Zakir Khan",
+    role: "Software Engineer Senior Associate at Telstra",
+    companyLogo: "assets/img/client-logo/Telstra_logo.webp",
+    quote:
+      "The DevOps Tools Training was detailed and covered all the essential tools. The staff is very supportive, and the real-time projects were excellent.",
+  },
+  {
+    name: "Aakash Ayachit",
+    role: "SWE at Telstra",
+    companyLogo: "assets/img/client-logo/Telstra_logo.webp",
+    quote:
+      "I gained a lot of practical knowledge. The staff is great, and the real-time projects were very useful.",
+  },
+  {
+    name: "Onkar Patil",
+    role: "Associate Software Engineer at Telstra",
+    companyLogo: "assets/img/client-logo/Telstra_logo.webp",
+    quote:
+      "With the DevOps Engineer Certification, I feel ready to tackle any project. The instructors are very experienced, and the real-time projects were very beneficial.",
+  },
+  {
+    name: "Revanth Sai",
+    role: "Data Engineer at LTIMindtree",
+    companyLogo: "assets/img/client-logo/ltiM.png",
+    quote:
+      "The comprehensive training in PySpark has been a game-changer for my data analytics journey. I now have the skills to process large-scale data efficiently and derive meaningful insights.",
+  },
+  {
+    name: "Sushil Borude",
+    role: "Data Engineer at LTIMindtree",
+    companyLogo: "assets/img/client-logo/ltiM.png",
+    quote:
+      "Databricks emerged as a powerful tool in the training. The collaborative environment and the ability to run PySpark code made it a go-to platform for advanced analytics.",
+  },
+  {
+    name: "Praneet Ayush Manda",
+    role: "IMT Ghaziabad (Ex-Incedo Inc.)",
+    companyLogo: "assets/img/client-logo/Incedo.png",
+    quote:
+      "LLM training by Mujahed was outstanding! The way he breaks down intricate concepts is commendable — highly recommended.",
+  },
+  {
+    name: "Vishal Kumar",
+    role: "Software Engineer at Incedo Inc.",
+    companyLogo: "assets/img/client-logo/Incedo.png",
+    quote:
+      "Mujahed is very knowledgeable and skillful. He is very good at DevOps and knows the core computer fundamentals, which is special to have.",
+  },
+  {
+    name: "Ashwani Kumar Maurya",
+    role: "Software Engineer at Incedo Inc.",
+    companyLogo: "assets/img/client-logo/Incedo.png",
+    quote:
+      "Excellent way of explanation and depth of knowledge. Best teacher I have ever met.",
+  },
+  {
+    name: "Ansuman Nayak",
+    role: "Data Engineer at Shell",
+    companyLogo: "assets/img/client-logo/shell.png",
+    quote:
+      "As someone looking to switch careers into data analytics, this training was the perfect starting point. The comprehensive curriculum and supportive instructors made it a smooth transition.",
+  },
+  {
+    name: "Alpana Nanda",
+    role: "Data Engineer at Shell",
+    companyLogo: "assets/img/client-logo/shell.png",
+    quote:
+      "This training program provided an excellent foundation in Data Analytics, with a strong emphasis on SQL for data manipulation and analysis. The integration of Python and Databricks made it a comprehensive learning experience.",
+  },
 ];
 
 function mixTestimonials(list) {
